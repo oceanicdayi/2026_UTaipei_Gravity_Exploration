@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif" font-size="15">
+  <title>重力資料處理流程：從野外讀數到布蓋異常與解釋</title>
+  <rect width="760" height="400" fill="#ffffff"/>
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#666666"/>
+    </marker>
+  </defs>
+  <g fill="#eaf2fd" stroke="#257de0" stroke-width="1.5">
+    <rect x="230" y="14" width="300" height="40" rx="8"/>
+    <rect x="180" y="84" width="400" height="56" rx="8"/>
+    <rect x="20" y="176" width="160" height="40" rx="8"/>
+    <rect x="206" y="176" width="160" height="40" rx="8"/>
+    <rect x="392" y="176" width="160" height="40" rx="8"/>
+    <rect x="578" y="176" width="160" height="40" rx="8"/>
+  </g>
+  <g fill="#fdebdf" stroke="#f47230" stroke-width="1.5">
+    <rect x="96" y="262" width="200" height="40" rx="8"/>
+    <rect x="462" y="262" width="200" height="40" rx="8"/>
+  </g>
+  <g fill="#f4f4f4" stroke="#666666" stroke-width="1.5">
+    <rect x="462" y="340" width="200" height="40" rx="8"/>
+    <rect x="96" y="340" width="200" height="40" rx="8"/>
+  </g>
+  <g fill="#191919" text-anchor="middle">
+    <text x="380" y="40">野外測量：相對重力讀數</text>
+    <text x="380" y="108">扣掉潮汐與漂移，接到已知的絕對重力點</text>
+    <text x="380" y="130" font-size="13" fill="#666666">每站要有：重力值、座標、高程</text>
+    <text x="100" y="202">緯度修正</text>
+    <text x="286" y="202">自由空間修正</text>
+    <text x="472" y="202">布蓋修正</text>
+    <text x="658" y="202">地形修正</text>
+    <text x="196" y="288" font-weight="700">自由空間異常</text>
+    <text x="562" y="288" font-weight="700">布蓋異常</text>
+    <text x="562" y="366">地下構造模擬（順推、逆推）</text>
+    <text x="196" y="366">解釋與討論</text>
+  </g>
+  <g stroke="#666666" stroke-width="1.5" fill="none" marker-end="url(#f)">
+    <path d="M380 54 V82"/>
+    <path d="M380 140 V158 H100 V174"/>
+    <path d="M380 158 H286 V174"/>
+    <path d="M380 158 H472 V174"/>
+    <path d="M380 158 H658 V174"/>
+    <path d="M100 216 V238 H180 V260"/>
+    <path d="M286 216 V238 H212 V260"/>
+    <path d="M472 216 V238 H546 V260"/>
+    <path d="M658 216 V238 H578 V260"/>
+    <path d="M296 282 H460"/>
+    <path d="M562 302 V338"/>
+    <path d="M462 360 H298"/>
+  </g>
+</svg>

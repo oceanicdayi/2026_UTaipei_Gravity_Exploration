@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" font-family="'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif" font-size="14">
+  <title>自由空間修正、布蓋修正、地形修正各自處理的部分</title>
+  <rect width="760" height="340" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#191919"/>
+    </marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#008a17"/>
+    </marker>
+  </defs>
+
+  <!-- 基準面以下 -->
+  <rect x="0" y="270" width="760" height="70" fill="#d9cfb8"/>
+  <text x="14" y="312" fill="#666666">基準面以下的岩層：布蓋異常要反映的對象</text>
+
+  <!-- 地形：左邊有山，右邊有谷，測站在中間的平地（y = 150） -->
+  <path d="M0 270 L0 150 L70 150 C110 150 130 70 180 60 C230 70 250 150 290 150 L500 150 C530 150 545 225 585 225 C625 225 640 150 670 150 L760 150 L760 270 Z" fill="#b9a98a"/>
+
+  <!-- 布蓋平板：測站高度到基準面之間，水平無限延伸 -->
+  <rect x="0" y="150" width="760" height="120" fill="none" stroke="#f47230" stroke-width="2" stroke-dasharray="7 5"/>
+  <!-- 谷：平板裡其實是空的部分 -->
+  <path d="M500 150 C530 150 545 225 585 225 C625 225 640 150 670 150 Z" fill="#fdebdf"/>
+
+  <!-- 基準面 -->
+  <line x1="0" y1="270" x2="760" y2="270" stroke="#191919" stroke-width="1.5"/>
+  <text x="746" y="288" text-anchor="end" fill="#191919">基準面（海平面）</text>
+
+  <!-- 測站與高程 -->
+  <rect x="366" y="132" width="28" height="18" rx="2" fill="#257de0"/>
+  <text x="380" y="124" text-anchor="middle" font-weight="700" fill="#257de0">測站</text>
+  <line x1="410" y1="153" x2="410" y2="267" stroke="#191919" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="418" y="216" fill="#191919">高程 h</text>
+
+  <!-- ① -->
+  <text x="300" y="28" font-weight="700" fill="#191919">① 自由空間修正</text>
+  <text x="300" y="48" fill="#666666">只看高度：測站比基準面高 h，離地心遠，重力變小</text>
+
+  <!-- ② -->
+  <text x="20" y="240" font-weight="700" fill="#191919">② 布蓋修正</text>
+  <text x="20" y="260" fill="#191919">扣掉虛線框這塊平板（厚 h、密度 ρ）的引力</text>
+
+  <!-- ③ 山 -->
+  <line x1="364" y1="136" x2="232" y2="92" stroke="#008a17" stroke-width="2.2" marker-end="url(#g)"/>
+  <text x="14" y="28" font-weight="700" fill="#191919">③ 地形修正</text>
+  <text x="14" y="48" fill="#008a17">山高出平板：把測站往上拉</text>
+
+  <!-- ③ 谷 -->
+  <text x="585" y="192" text-anchor="middle" fill="#008a17">谷是空的</text>
+  <text x="585" y="120" text-anchor="middle" fill="#008a17">平板把谷也當成岩石扣掉：多扣了</text>
+  <line x1="585" y1="128" x2="585" y2="172" stroke="#008a17" stroke-width="1.5" stroke-dasharray="4 3"/>
+</svg>

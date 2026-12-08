@@ -1,0 +1,1690 @@
+
+<!doctype html>
+<html lang="zh-TW" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="地球物理探勘實習的重力探勘教材：怎麼量、量到什麼、怎麼處理、怎麼動手做、有什麼用途。">
+      
+      
+      
+      
+        <link rel="prev" href="applications.html">
+      
+      
+        <link rel="next" href="hw2.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>作業一：從重磁異常推測地下構造 - 重力探勘：原理、資料處理、實習與應用</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+        <script src="https://unpkg.com/iframe-worker/shim"></script>
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+    
+      <link rel="stylesheet" href="assets/css/site.css">
+    
+      <link rel="stylesheet" href="assets/css/widgets.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="deep-orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          跳轉到
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="頁首">
+    <a href="index.html" title="重力探勘：原理、資料處理、實習與應用" class="md-header__button md-logo" aria-label="重力探勘：原理、資料處理、實習與應用" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17.9 17.39c-.26-.8-1.01-1.39-1.9-1.39h-1v-3a1 1 0 0 0-1-1H8v-2h2a1 1 0 0 0 1-1V7h2a2 2 0 0 0 2-2v-.41a7.984 7.984 0 0 1 2.9 12.8M11 19.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.22.21-1.79L9 15v1a2 2 0 0 0 2 2m1-16A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            重力探勘：原理、資料處理、實習與應用
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              作業一：從重磁異常推測地下構造
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="deep-orange"  aria-label="切換成深色"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切換成深色" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="deep-orange"  aria-label="切換成淺色"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切換成淺色" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜尋" placeholder="搜尋" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="搜尋">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清除" aria-label="清除" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜尋引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="導覽列" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="重力探勘：原理、資料處理、實習與應用" class="md-nav__button md-logo" aria-label="重力探勘：原理、資料處理、實習與應用" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17.9 17.39c-.26-.8-1.01-1.39-1.9-1.39h-1v-3a1 1 0 0 0-1-1H8v-2h2a1 1 0 0 0 1-1V7h2a2 2 0 0 0 2-2v-.41a7.984 7.984 0 0 1 2.9 12.8M11 19.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.22.21-1.79L9 15v1a2 2 0 0 0 2 2m1-16A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2"/></svg>
+
+    </a>
+    重力探勘：原理、資料處理、實習與應用
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首頁
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    五個問題
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    五個問題
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="measure.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1 怎麼量？
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="corrections.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2 量到什麼？
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="processing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3 怎麼處理？
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="practice.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4 怎麼動手做？
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="applications.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5 有什麼用途？
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    實習與作業
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    實習與作業
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    作業一：從重磁異常推測地下構造
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="hw1.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    作業一：從重磁異常推測地下構造
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        情境與資料
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="情境與資料">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#w1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        鑽井 W1 與物性表
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        重力圖與磁力圖
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        題目
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="題目">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 描述異常
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 斷層
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 異常體
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 畫出你推測的地下構造
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 討論
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        報告格式
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        把剖面算成重力與磁力曲線
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="把剖面算成重力與磁力曲線">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        重力的三個公式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        磁力：同樣的形狀，再加上磁感率差 Δχ
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#excel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Excel 範本怎麼用
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        做法的建議
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        這個方法的限制
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="hw2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    作業二：野外測線的剖面解釋
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="fitting.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    擬合到什麼程度？
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附錄
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    附錄
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="formulas.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    公式與常數
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="glossary.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    名詞與參考文獻
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        情境與資料
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="情境與資料">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#w1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        鑽井 W1 與物性表
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        重力圖與磁力圖
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        題目
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="題目">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 描述異常
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 斷層
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 異常體
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 畫出你推測的地下構造
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 討論
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        報告格式
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        把剖面算成重力與磁力曲線
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="把剖面算成重力與磁力曲線">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        重力的三個公式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        磁力：同樣的形狀，再加上磁感率差 Δχ
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#excel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Excel 範本怎麼用
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        做法的建議
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        這個方法的限制
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="_1">作業一：從重磁異常推測地下構造<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<div class="admonition abstract">
+<p class="admonition-title">這份作業在做什麼</p>
+<p>老師設計了一個地下構造，用順推算出地表的重力與磁力異常。你只看這些異常，反過來推測地下有哪些斷層與異常體：在哪裡、多深、可能是什麼岩石。
+<strong>評分看的是推理、證據與討論，不是猜中多少。</strong></p>
+</div>
+<p><a class="md-button md-button--primary" href="downloads/%E4%BD%9C%E6%A5%AD%E4%B8%80_%E5%AD%B8%E7%94%9F%E7%89%88.zip">下載作業一（說明、資料、Excel 範本）</a></p>
+<p>壓縮檔裡有《作業一說明》（Word，可以直接當報告底稿）、<code>資料/</code> 資料夾的 CSV，以及 Excel 範本 <code>作業一_剖面重磁試算.xlsx</code>。這一頁是說明的網頁版，方便對照；交報告請以 Word 檔的題目為準。</p>
+<p>需要的觀念：<a href="corrections.html">重力修正與布蓋異常</a>、<a href="processing.html">簡單形狀、疊加原理、非唯一性</a>，以及磁力異常的偶極形狀與重磁聯合判釋（磁力部分的課程內容）。</p>
+<h2 id="_2">情境與資料<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>北台灣某處有一塊 20 km × 20 km 的平坦測區，地表高程都是 0 m。地表下是沉積層，再往下是火成／變質岩基盤。測區內有幾條斷層、幾個異常體，請自己判斷。</p>
+<figure>
+  <img alt="測區與測站位置、鑽井 W1 與剖面 P–P'" src="assets/hw/hw1-fig1.png" width="520" />
+<br />
+<figcaption>圖1　測區與測站位置（500 m 網格，共 1681 站）、鑽井 W1、剖面 P–P'。出自《作業一說明》。</figcaption>
+</figure>
+<table>
+<thead>
+<tr>
+<th>資料</th>
+<th>內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>圖1</td>
+<td>測區與測站位置、鑽井 W1、剖面 P–P'</td>
+</tr>
+<tr>
+<td>圖2</td>
+<td>布蓋重力異常圖（mGal）</td>
+</tr>
+<tr>
+<td>圖3</td>
+<td>總磁力異常圖（nT；色階在 ±100 nT 截斷，更強的峰值看等值線或查 CSV）</td>
+</tr>
+<tr>
+<td>圖4</td>
+<td>沿剖面 P–P' 的重力與磁力曲線</td>
+</tr>
+<tr>
+<td><code>gravity_bouguer.csv</code></td>
+<td>x_m, y_m, elev_m, BA_mGal</td>
+</tr>
+<tr>
+<td><code>magnetic_tmi.csv</code></td>
+<td>x_m, y_m, sensor_h_m, dT_nT</td>
+</tr>
+<tr>
+<td><code>gravity_grid.csv</code>、<code>magnetic_grid.csv</code></td>
+<td>同樣的資料排成 41 × 41 方格（上北下南；第一列是 x，第一欄是 y，單位 km）。在 Excel 用「設定格式化的條件 → 色階」可以看出梯度帶</td>
+</tr>
+<tr>
+<td><code>profile_PP.csv</code></td>
+<td>dist_m, x_m, y_m, BA_mGal, dT_nT（沿 P–P' 每 100 m 一點）</td>
+</tr>
+</tbody>
+</table>
+<p>要點：</p>
+<ul>
+<li>座標是局部座標：x 向東、y 向北，原點在測區西南角。</li>
+<li>剖面 P–P'：P = (2.0 km, 17.5 km)，P' = (18.0 km, 4.75 km)。圖上 P–P' 線每 2 km 有一個刻度，數字是從 P 起算的距離，也就是圖4 與 Excel 的橫軸。</li>
+<li>地磁場以中壢為準（IGRF-14，2026 年 12 月）：總強度 F = 45,750 nT，傾角 I = 37.7°（向下為正），偏角 D = −5.0°（磁北在正北偏西 5.0°）。磁力感應器離地 2 m。</li>
+<li><strong>量測雜訊</strong>（標準差）：重力約 0.1 mGal，磁力約 3 nT。比這小的起伏不必解釋。</li>
+</ul>
+<h3 id="w1">鑽井 W1 與物性表<a class="headerlink" href="#w1" title="Permanent link">&para;</a></h3>
+<p>鑽井 W1 位於 (2.5 km, 12.0 km)，在深度 <strong>1.00 km</strong> 鑽遇基盤。岩心量得：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>密度 (g/cm³)</th>
+<th>磁感率 (SI)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>沉積層</td>
+<td>2.30 ± 0.05</td>
+<td>幾乎為 0</td>
+</tr>
+<tr>
+<td>基盤</td>
+<td>2.67 ± 0.03</td>
+<td>約 0.012</td>
+</tr>
+</tbody>
+</table>
+<p>本測區岩石的物性（本作業的設定值，以這張表為準；真實岩石的變化範圍更大）：</p>
+<table>
+<thead>
+<tr>
+<th>岩性</th>
+<th>密度 (g/cm³)</th>
+<th>磁感率 (SI)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>沉積層（砂岩、頁岩）</td>
+<td>2.25 – 2.35</td>
+<td>&lt; 0.0005</td>
+</tr>
+<tr>
+<td>基盤（火成／變質岩）</td>
+<td>2.62 – 2.72</td>
+<td>0.008 – 0.015</td>
+</tr>
+<tr>
+<td>安山岩／玄武岩侵入體</td>
+<td>2.80 – 2.95</td>
+<td>0.02 – 0.06</td>
+</tr>
+<tr>
+<td>石灰岩</td>
+<td>2.65 – 2.75</td>
+<td>≈ 0</td>
+</tr>
+<tr>
+<td>蛇紋岩（蛇紋岩化會生成磁鐵礦）</td>
+<td>2.55 – 2.65</td>
+<td>0.03 – 0.08</td>
+</tr>
+<tr>
+<td>熱液換質岩（黏土化、破碎）</td>
+<td>2.20 – 2.45</td>
+<td>&lt; 0.002</td>
+</tr>
+</tbody>
+</table>
+<p>W1 是這份作業最重要的約束：它告訴你一個地方的基盤深度與密度差，是把重力異常換算成深度的關鍵。</p>
+<h2 id="_3">重力圖與磁力圖<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<figure>
+  <img alt="布蓋重力異常圖" src="assets/hw/hw1-fig2.png" width="560" />
+<br />
+<figcaption>圖2　布蓋重力異常（等值線間距 1 mGal）。出自《作業一說明》。</figcaption>
+</figure>
+<figure>
+  <img alt="總磁力異常圖" src="assets/hw/hw1-fig3.png" width="560" />
+<br />
+<figcaption>圖3　總磁力異常（等值線間距 20 nT，色階截於 ±100 nT）。出自《作業一說明》。</figcaption>
+</figure>
+<figure>
+  <img alt="剖面 P–P' 的重力與磁力曲線" src="assets/hw/hw1-fig4.png" width="620" />
+<br />
+<figcaption>圖4　剖面 P–P' 的重力與磁力曲線（由 500 m 網格資料內插）。出自《作業一說明》。</figcaption>
+</figure>
+<h2 id="_4">題目<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<p>各題沒有固定配分，題目是引導，可以依自己的想法發揮。</p>
+<h3 id="1">1. 描述異常<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
+<p>在重力圖與磁力圖上圈出主要異常並編號（長條的梯度帶用線描出來），同一個異常在兩張圖用同一個編號。用表格逐一描述：</p>
+<ul>
+<li>位置；正或負；</li>
+<li>形狀（圓形、長條形、階梯狀……）與走向；</li>
+<li>大小（mGal、nT）與大約的寬度：半高半寬（降到最大值一半處離中心的距離），或梯度帶的寬度。</li>
+</ul>
+<h3 id="2">2. 斷層<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
+<ol>
+<li>測區內有幾條斷層？在圖2 上畫出位置與走向。<strong>重力梯度帶對應的是斷層在基盤深度附近的位置，不一定是地表跡線</strong>；在圖例註明你畫的是哪一個。</li>
+<li>每條斷層哪一側基盤比較深？相鄰的斷層合起來是什麼構造（地塹、地壘或階梯狀）？</li>
+<li>用無限平板公式 <span class="arithmatex">\(\Delta g = 2\pi G\,\Delta\rho\,\Delta h\)</span>（<span class="arithmatex">\(2\pi G \approx 41.94\)</span> mGal 每 g/cm³ 每 km）估計每條斷層的落差，再搭配 W1，推估每個斷塊的基盤深度。這只是初步估計，第 4 題用 Excel 驗證後可能不一樣，兩組都寫出來即可。</li>
+</ol>
+<h3 id="3">3. 異常體<a class="headerlink" href="#3" title="Permanent link">&para;</a></h3>
+<p>從第 1 題的表裡挑出你認為是「異常體」（不是斷層）的異常，加兩欄：</p>
+<ol>
+<li><strong>相對深度</strong>：比較各異常的寬窄，說明哪個深、哪個淺（越寬緩越深）；想算數字可以用半寬法。</li>
+<li><strong>推論的岩性</strong>：對照物性表，說明重力與磁力的正負（或沒有）怎麼支持這個推論。</li>
+</ol>
+<p>另外回答（各兩三句）：</p>
+<ul>
+<li>為什麼有些異常只出現在重力圖、有些只出現在磁力圖？</li>
+<li>磁力異常為什麼呈現一正一負的形狀？磁性體真正的位置在正、負異常的哪裡？</li>
+</ul>
+<h3 id="4">4. 畫出你推測的地下構造<a class="headerlink" href="#4" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>平面解釋圖</strong>：用圖1 當底圖，標出所有斷層（走向、哪側下陷）與異常體（編號、範圍、推論岩性）。</li>
+<li><strong>剖面圖</strong>：沿 P–P' 畫一張深度 0–5 km 的地質剖面草圖（手繪即可），標出沉積層、基盤、斷層與異常體，註明各單元的密度與磁感率。剖面上方放圖4，說明曲線上每一段起伏是哪個構造造成的。</li>
+<li><strong>驗證剖面</strong>：用 Excel 範本算出你的剖面會產生的重力與磁力曲線，和觀測比較。附上最後的參數表與比較圖，用兩三句說明哪裡吻合、哪裡不吻合。剖面圖上的基盤深度與落差，最後以 Excel 驗證後的值為準。</li>
+</ol>
+<h3 id="5">5. 討論<a class="headerlink" href="#5" title="Permanent link">&para;</a></h3>
+<ol>
+<li>你的判斷中，哪些最有把握？哪些最沒把握？為什麼？（同一組資料可能有哪些不同的解釋）</li>
+<li>如果要讓解釋更可靠，你會建議再收集什麼資料？在哪裡鑽井、做哪種探測？</li>
+</ol>
+<h3 id="_5">報告格式<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A4，正文不超過 10 頁（不含附錄），中英文皆可。可以用條列、表格與畫好的圖作答。</li>
+<li>圖要有座標、單位與圖說，並在正文中引用。不要改動原圖的座標軸與色階；你畫的線與符號要加圖例。</li>
+<li><strong>推論要有證據</strong>：「因為圖 X 的 Y 特徵，所以判斷 Z」。</li>
+</ul>
+<h2 id="_6">把剖面算成重力與磁力曲線<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<p>想法是<a href="processing.html">疊加原理</a>：把剖面上每個構造簡化成一種標準形狀，各自算出重力與磁力再相加。重力與磁力用同一組形狀。</p>
+<h3 id="_7">重力的三個公式<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<p class="unit-note">單位：重力 mGal；x、x₀、z、t、R 用 km；Δρ 用 g/cm³。x 是沿剖面從 P 起算的距離。</p>
+
+<table>
+<thead>
+<tr>
+<th>形狀</th>
+<th>公式</th>
+<th>參數</th>
+<th>適用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>斷層（階梯）</td>
+<td><span class="arithmatex">\(\Delta g = 13.35\,\Delta\rho\,t\left[\dfrac{\pi}{2} + \arctan\dfrac{x-x_0}{z}\right]\)</span></td>
+<td><span class="arithmatex">\(x_0\)</span> 斷層位置；<span class="arithmatex">\(t\)</span> 落差；<span class="arithmatex">\(z\)</span> 階梯中點深度</td>
+<td>斷層兩側基盤深度不同</td>
+</tr>
+<tr>
+<td>水平圓柱（2D）</td>
+<td><span class="arithmatex">\(\Delta g = \dfrac{41.94\,\Delta\rho\,R^2 z}{(x-x_0)^2+z^2}\)</span></td>
+<td><span class="arithmatex">\(x_0\)</span> 位置；<span class="arithmatex">\(z\)</span> 中心深度；<span class="arithmatex">\(R\)</span> 半徑</td>
+<td>沿垂直剖面方向很長的物體</td>
+</tr>
+<tr>
+<td>球（3D）</td>
+<td><span class="arithmatex">\(\Delta g = \dfrac{27.96\,\Delta\rho\,R^3 z}{\left[(x-x_0)^2+z^2\right]^{1.5}}\)</span></td>
+<td>同上</td>
+<td>各方向差不多大的物體</td>
+</tr>
+</tbody>
+</table>
+<p>階梯公式把斷層看成在 <span class="arithmatex">\(x_0\)</span> 的<strong>右側（往 P'）</strong>多了或少了一層厚 <span class="arithmatex">\(t\)</span> 的岩層：</p>
+<ul>
+<li>右側基盤變深、被較輕的沉積層取代：<span class="arithmatex">\(\Delta\rho\)</span> 填<strong>負</strong>值（沉積層密度 − 基盤密度）。</li>
+<li>右側基盤變淺：<span class="arithmatex">\(\Delta\rho\)</span> 填<strong>正</strong>值。</li>
+<li>離斷層很遠時，兩側相差 <span class="arithmatex">\(2\pi G\,\Delta\rho\,t\)</span>，就是無限平板公式。</li>
+</ul>
+<p>算例與互動圖在<a href="processing.html#simple-shapes">第 3 章</a>。</p>
+<h3 id="_8">磁力：同樣的形狀，再加上磁感率差 Δχ<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<p>每個形狀再給一個磁感率差 <span class="arithmatex">\(\Delta\chi\)</span>（SI；物體 − 周圍岩石），就能算出總磁力異常 <span class="arithmatex">\(\Delta T\)</span>（nT）。只考慮感應磁化（磁化方向和地磁場相同），<span class="arithmatex">\(F = 45{,}750\)</span> nT，<span class="arithmatex">\(u = x - x_0\)</span>（km）。</p>
+<table>
+<thead>
+<tr>
+<th>形狀</th>
+<th>公式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>斷層（階梯）</td>
+<td><span class="arithmatex">\(\Delta T = \dfrac{\Delta\chi\,F\,t}{2\pi}\cdot\dfrac{0.077\,u - 0.667\,z}{u^2+z^2}\)</span></td>
+</tr>
+<tr>
+<td>水平圓柱（2D）</td>
+<td><span class="arithmatex">\(\Delta T = \dfrac{\Delta\chi\,F\,R^2}{2}\cdot\dfrac{0.077\,(z^2-u^2) + 1.333\,u z}{(u^2+z^2)^2}\)</span></td>
+</tr>
+<tr>
+<td>球（3D）</td>
+<td><span class="arithmatex">\(\Delta T = \dfrac{\Delta\chi\,F\,R^3}{3}\cdot\dfrac{-0.108\,u^2 + 0.122\,z^2 + 2.000\,u z}{(u^2+z^2)^{2.5}}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>公式裡的係數由中壢的傾角、偏角與剖面 P–P' 的方向算出，<strong>只適用這條剖面</strong>；Excel 會自動算。</p>
+<ul>
+<li>斷層的 <span class="arithmatex">\(\Delta\chi\)</span> 正負規則和 <span class="arithmatex">\(\Delta\rho\)</span> 一樣。</li>
+<li>和重力不同，磁力異常有正有負，峰值不在物體正上方；離開構造後會回到 0，斷層兩側不會留下平台。</li>
+<li>磁力隨距離衰減得比重力快，對淺的部分特別敏感。</li>
+</ul>
+<p>算例：斷層 <span class="arithmatex">\(x_0 = 0\)</span>、<span class="arithmatex">\(t = 1\)</span> km、<span class="arithmatex">\(z = 1.5\)</span> km、<span class="arithmatex">\(\Delta\chi = -0.012\)</span>；球 <span class="arithmatex">\(x_0 = 0\)</span>、<span class="arithmatex">\(z = 2\)</span> km、<span class="arithmatex">\(R = 1\)</span> km、<span class="arithmatex">\(\Delta\chi = +0.02\)</span>。</p>
+<table>
+<thead>
+<tr>
+<th>x (km)</th>
+<th>−3</th>
+<th>−1.5</th>
+<th>0</th>
+<th>1.5</th>
+<th>3</th>
+<th>6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>斷層 ΔT (nT)</td>
+<td>9.6</td>
+<td>21.7</td>
+<td>38.8</td>
+<td>17.2</td>
+<td>6.0</td>
+<td>1.2</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>x (km)</th>
+<th>−4</th>
+<th>−2</th>
+<th>−1</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>球 ΔT (nT)</td>
+<td>−2.9</td>
+<td>−13.4</td>
+<td>−19.8</td>
+<td>4.6</td>
+<td>23.9</td>
+<td>13.6</td>
+<td>2.5</td>
+</tr>
+</tbody>
+</table>
+<p>（算例用沒有四捨五入的係數；用上面三位數的係數手算，最後一位可能差 0.1。）</p>
+<h2 id="excel">Excel 範本怎麼用<a class="headerlink" href="#excel" title="Permanent link">&para;</a></h2>
+<figure>
+  <img alt="作業一 Excel 範本的參數表" src="assets/hw/hw1-excel.png" width="460" />
+<br />
+<figcaption>Excel 範本「剖面重磁試算」工作表的參數區（黃色格子填參數）。出自課程簡報。</figcaption>
+</figure>
+<ol>
+<li><strong>先另存一份自己的檔案</strong>（例如加上學號），在「剖面重磁試算」工作表的黃色格子填參數。表裡有 5 個斷層、6 個異常體的列，每一列有位置、深度、大小、密度差 Δρ 與磁感率差 Δχ：同一組形狀同時算出重力與磁力。第一列淡黃色是示範數字（和答案無關），請改掉；不用的列留空。</li>
+<li><strong>看右邊的圖</strong>：L 欄是重力、W 欄是磁力，上面是觀測與計算，下面是殘差（觀測 − 計算）。殘差一整段偏同一邊，代表那裡還少了構造。再往右（AH 欄）是「所有斷層合計」與「所有異常體合計」。</li>
+<li><strong>看兩個 RMS 誤差，反覆調整。</strong> 重力基準值可以把整條計算曲線上下平移（觀測重力的零點是任意的）；磁力基準值通常只要幾 nT。</li>
+<li><strong>什麼時候停</strong>：重力 RMS 到約 0.5 mGal（0.2–0.3 已經很好）、磁力 RMS 到約 15 nT（10 nT 左右已經很好）就可以停。<strong>不要為了壓低 RMS 亂加異常體。</strong></li>
+<li>RMS 下面的「斷層合計 高／低」要和平面圖上讀到的平台與凹槽的值對得上。RMS 一樣小的兩個模型，這一格可以分出哪個比較合理。</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">常見的操作問題</p>
+<ul>
+<li>數字請用鍵盤打。從 Word 複製的負號「−」，Excel 會當成文字，整張表都算不出來（「檢查」欄會顯示「有格子不是數字」）。</li>
+<li>不夠用時，在灰色那一列的<strong>上方</strong>插入新列（複製上一列，再「插入複製的儲存格」），公式會自動把新列算進去。</li>
+<li>「檢查」欄正常時顯示「OK（已計算）」。顯示「參數未填完」「t 請填正值」「z 要大於 0」的列不會被計算；「R &gt; z」「階梯頂高出地面」的列仍會計算，但請先修正參數。</li>
+<li>Δχ 空白的列只算重力；Δρ 空白的列只算磁力。</li>
+</ul>
+</div>
+<h2 id="_9">做法的建議<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
+<p>這些是《作業一說明》附錄的小技巧，照這個順序做比較不會卡住。</p>
+<ol>
+<li><strong>斷層先看平面圖。</strong> 在圖2 上找梯度帶，斷層的位置 <span class="arithmatex">\(x_0\)</span> 取<strong>梯度最陡</strong>的地方（等值線最密處），再量它和剖面的交點。不要取「兩側值的一半」那一點：兩條斷層靠得近時，兩者可以差 0.5 km。剖面曲線可能被附近的異常體干擾，單看圖4 容易讀錯。</li>
+<li><strong>兩側的值要讀對地方。</strong> 平台與凹槽的值，要在平面圖上沿斷層走向、遠離斷層、沒有其他異常體尾巴的地方讀（可以查 <code>gravity_grid.csv</code>）。只放斷層、還沒放異常體時，RMS 很大是正常的：這一步只看「斷層合計 高／低」，不要看 RMS。</li>
+<li><strong>深度 z 不要每個斷層各自亂調。</strong> 階梯中點深度 = 兩側基盤頂深度的平均。Excel 會算出每個斷層左、右兩側的基盤頂深度：前一個斷層的「右」要等於下一個斷層的「左」。W1 不在剖面上，先確認它和剖面的哪一段在同一個斷塊，再從那裡一個斷層接一個斷層往外推。</li>
+<li><strong>無限平板估的落差只是起點。</strong> 和 Excel 需要的落差可能差很多（這個測區可以差到一倍）。「斷層合計 高／低」對不上就調整落差，<span class="arithmatex">\(z\)</span> 也要跟著改。</li>
+<li><strong>估異常體的深度前先扣背景。</strong> 異常體常疊在斷層的梯度上。比較好的背景是「斷層合計」：先把斷層調到和平面圖一致，再看殘差裡剩下的異常體。</li>
+<li><strong>先用重力定形狀，再用磁力定 Δχ。</strong> 磁力對不上時，先想位置或深度是不是錯了（磁力對深度很敏感），不要馬上加新的形狀。只有磁力、沒有重力的異常，Δρ 填 0；只有重力的，Δχ 填 0。</li>
+<li><strong>磁力上的斷層</strong>：兩側磁性基盤深度不同時，磁力圖上常沿斷層出現平行的長條異常。一條正長條與一條負長條不一定屬於同一條斷層，先和重力的梯度帶對照。</li>
+<li><strong>Δρ、Δχ 要說明是對誰。</strong> 兩者都是「物體 − 周圍岩石」。物體若同時跨過沉積層與基盤，簡單形狀只能取一個等效值，請說明你的選擇。</li>
+<li><strong>殘差不必全部消掉。</strong> 很強、很淺的異常體附近，常留下雙峰形的殘差（重力約 ±0.5 mGal、磁力約 ±20 nT），因為剖面是從 500 m 網格內插的，真實形狀也不是正圓。不必為了它加小球。</li>
+</ol>
+<p>不同的參數組合可能擬合得一樣好（<a href="processing.html">非唯一性</a>）。有鑽井與物性表約束的模型，比只追求 RMS 最小的模型更可信；同時擬合重力與磁力，也能排除一部分只靠重力分不出來的模型。</p>
+<h2 id="_10">這個方法的限制<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h2>
+<p>寫第 5 題的討論時可以參考：</p>
+<ul>
+<li>斷層用直立的階梯近似，算不出傾角。</li>
+<li>水平圓柱假設物體沿垂直剖面方向無限長。物體如果只有幾 km 長，用圓柱會高估重力與磁力，可改用球比較。</li>
+<li>磁力只算感應磁化。岩石若帶有殘磁，異常的形狀會不一樣，這個方法算不出來。</li>
+<li>剖面若不完全垂直構造走向，算出的距離與寬度會略為拉長。</li>
+<li>公式假設剖面通過物體正上方。物體若偏離剖面，異常會變小、變寬；仍用「通過正上方」的模型去擬合，會把深度估得偏深，或把 Δρ、Δχ 估得偏小。</li>
+<li>圖4 的剖面是從 500 m 網格內插的，很淺、很窄的異常會被抹平，用半寬法估出的深度會偏深。</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到頂端
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="頁腳" >
+        
+          
+          <a href="applications.html" class="md-footer__link md-footer__link--prev" aria-label="上一頁: 5 有什麼用途？">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一頁
+              </span>
+              <div class="md-ellipsis">
+                5 有什麼用途？
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="hw2.html" class="md-footer__link md-footer__link--next" aria-label="下一頁: 作業二：野外測線的剖面解釋">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一頁
+              </span>
+              <div class="md-ellipsis">
+                作業二：野外測線的剖面解釋
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.footer", "navigation.top", "toc.follow", "search.highlight", "content.tooltips"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u8907\u88fd", "clipboard.copy": "\u8907\u88fd", "search.result.more.one": "\u6b64\u9801\u5c1a\u6709 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.more.other": "\u6b64\u9801\u5c1a\u6709 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.none": "\u6c92\u6709\u7b26\u5408\u7684\u9805\u76ee", "search.result.one": "\u627e\u5230 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.other": "\u627e\u5230 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.placeholder": "\u6253\u5b57\u9032\u884c\u641c\u5c0b", "search.result.term.missing": "\u7f3a\u5c11\u5b57\u8a5e", "select.version": "\u9078\u64c7\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="assets/vendor/katex/katex.min.js"></script>
+      
+        <script src="assets/vendor/katex/auto-render.min.js"></script>
+      
+        <script src="assets/js/physics.js"></script>
+      
+        <script src="assets/js/plot.js"></script>
+      
+        <script src="assets/js/ui.js"></script>
+      
+        <script src="assets/js/data-field1202.js"></script>
+      
+        <script src="assets/js/widgets/shapes.js"></script>
+      
+        <script src="assets/js/widgets/superpose.js"></script>
+      
+        <script src="assets/js/widgets/nonunique.js"></script>
+      
+        <script src="assets/js/widgets/loop.js"></script>
+      
+        <script src="assets/js/widgets/nettleton.js"></script>
+      
+        <script src="assets/js/widgets/corrections.js"></script>
+      
+        <script src="assets/js/widgets/regional.js"></script>
+      
+        <script src="assets/js/widgets/fit.js"></script>
+      
+        <script src="assets/js/widgets/tide.js"></script>
+      
+        <script src="assets/js/init.js"></script>
+      
+    
+  </body>
+</html>

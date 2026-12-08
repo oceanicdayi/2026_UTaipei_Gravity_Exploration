@@ -1,0 +1,1694 @@
+
+<!doctype html>
+<html lang="zh-TW" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="地球物理探勘實習的重力探勘教材：怎麼量、量到什麼、怎麼處理、怎麼動手做、有什麼用途。">
+      
+      
+      
+      
+        <link rel="prev" href="measure.html">
+      
+      
+        <link rel="next" href="processing.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>2 量到什麼？ - 重力探勘：原理、資料處理、實習與應用</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+        <script src="https://unpkg.com/iframe-worker/shim"></script>
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+    
+      <link rel="stylesheet" href="assets/css/site.css">
+    
+      <link rel="stylesheet" href="assets/css/widgets.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="deep-orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#2" class="md-skip">
+          跳轉到
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="頁首">
+    <a href="index.html" title="重力探勘：原理、資料處理、實習與應用" class="md-header__button md-logo" aria-label="重力探勘：原理、資料處理、實習與應用" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17.9 17.39c-.26-.8-1.01-1.39-1.9-1.39h-1v-3a1 1 0 0 0-1-1H8v-2h2a1 1 0 0 0 1-1V7h2a2 2 0 0 0 2-2v-.41a7.984 7.984 0 0 1 2.9 12.8M11 19.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.22.21-1.79L9 15v1a2 2 0 0 0 2 2m1-16A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            重力探勘：原理、資料處理、實習與應用
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              2 量到什麼？
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="deep-orange"  aria-label="切換成深色"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切換成深色" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="deep-orange"  aria-label="切換成淺色"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切換成淺色" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜尋" placeholder="搜尋" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="搜尋">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清除" aria-label="清除" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜尋引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="導覽列" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="重力探勘：原理、資料處理、實習與應用" class="md-nav__button md-logo" aria-label="重力探勘：原理、資料處理、實習與應用" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17.9 17.39c-.26-.8-1.01-1.39-1.9-1.39h-1v-3a1 1 0 0 0-1-1H8v-2h2a1 1 0 0 0 1-1V7h2a2 2 0 0 0 2-2v-.41a7.984 7.984 0 0 1 2.9 12.8M11 19.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.22.21-1.79L9 15v1a2 2 0 0 0 2 2m1-16A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2"/></svg>
+
+    </a>
+    重力探勘：原理、資料處理、實習與應用
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首頁
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    五個問題
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    五個問題
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="measure.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1 怎麼量？
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2 量到什麼？
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="corrections.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2 量到什麼？
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        讀數裡混了什麼
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        隨時間變的：潮汐與漂移
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="隨時間變的：潮汐與漂移">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        潮汐
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        儀器漂移
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        兩種修正方法
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        隨位置變的：四個修正
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="隨位置變的：四個修正">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        緯度修正
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        自由空間修正
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        布蓋修正
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        地形修正
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        自由空間異常與布蓋異常
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="自由空間異常與布蓋異常">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        帶數字算一站
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        兩種異常各看什麼
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bouguer-density" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        布蓋密度怎麼選
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="布蓋密度怎麼選">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        選錯會怎樣
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        重點整理
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="processing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3 怎麼處理？
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="practice.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4 怎麼動手做？
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="applications.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5 有什麼用途？
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    實習與作業
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    實習與作業
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="hw1.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    作業一：從重磁異常推測地下構造
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="hw2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    作業二：野外測線的剖面解釋
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="fitting.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    擬合到什麼程度？
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附錄
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    附錄
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="formulas.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    公式與常數
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="glossary.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    名詞與參考文獻
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        讀數裡混了什麼
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        隨時間變的：潮汐與漂移
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="隨時間變的：潮汐與漂移">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        潮汐
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        儀器漂移
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        兩種修正方法
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        隨位置變的：四個修正
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="隨位置變的：四個修正">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        緯度修正
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        自由空間修正
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        布蓋修正
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        地形修正
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        自由空間異常與布蓋異常
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="自由空間異常與布蓋異常">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        帶數字算一站
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        兩種異常各看什麼
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bouguer-density" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        布蓋密度怎麼選
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="布蓋密度怎麼選">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        選錯會怎樣
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        重點整理
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="2">2　量到什麼？<a class="headerlink" href="#2" title="Permanent link">&para;</a></h1>
+<div class="admonition abstract">
+<p class="admonition-title">這一章要回答</p>
+<ul>
+<li>重力儀的讀數裡，除了地下構造還混了哪些效應？各有多大？</li>
+<li>潮汐、漂移、緯度、高程、岩層、地形，每一項怎麼修正？為什麼要修正？</li>
+<li>自由空間異常和布蓋異常差在哪裡？布蓋密度選錯會怎樣？</li>
+</ul>
+<p>對應簡報第 8–20 頁。</p>
+</div>
+<h2 id="_1">讀數裡混了什麼<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p><strong>野外量到的重力值，是很多效應加在一起的結果；我們要的只有其中一項：地下密度的側向變化。</strong></p>
+<table>
+<thead>
+<tr>
+<th>效應</th>
+<th>大小</th>
+<th>怎麼處理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>儀器漂移</td>
+<td>因儀器而異；12/2 實習的基站在 92 分鐘內只差 0.004 mGal（含潮汐）</td>
+<td>迴圈觀測</td>
+</tr>
+<tr>
+<td>潮汐</td>
+<td>一天內最大約 0.3 mGal</td>
+<td>迴圈觀測，或用理論潮汐扣除</td>
+</tr>
+<tr>
+<td>緯度</td>
+<td>赤道到兩極約 5,200 mGal；在台灣往北每公里約 0.6 mGal</td>
+<td>緯度修正</td>
+</tr>
+<tr>
+<td>測點高程</td>
+<td>每升高 1 m 約 −0.31 mGal</td>
+<td>自由空間修正</td>
+</tr>
+<tr>
+<td>測點與基準面之間的岩層</td>
+<td>每 1 m 厚約 +0.11 mGal（ρ = 2.67）</td>
+<td>布蓋修正</td>
+</tr>
+<tr>
+<td>周圍地形</td>
+<td>平地可忽略；山區可達數十 mGal</td>
+<td>地形修正</td>
+</tr>
+<tr>
+<td><strong>地下密度的側向變化</strong></td>
+<td>0.1 到數十 mGal</td>
+<td><strong>這是我們要的</strong></td>
+</tr>
+</tbody>
+</table>
+<p>把前六項去掉的程序稱為<strong>重力修正</strong>。修正的想法是把每個測點的觀測值都化算到同一個基準面上，通常用接近大地水準面（geoid）的海平面。修正完得到的<strong>布蓋異常</strong>，代表基準面以下所有岩層密度變化的重力效應。</p>
+<p>前兩項隨「時間」變，後四項隨「位置」變，下面分開說明。</p>
+<h2 id="_2">隨時間變的：潮汐與漂移<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>把重力儀放在同一個點不動，讀數仍然會隨時間改變。原因有兩個。</p>
+<h3 id="_3">潮汐<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p><strong>月亮和太陽的引力會讓重力在一天內起伏，最大約 0.3 mGal。</strong></p>
+<p>日、月、地球的相對位置不斷改變，彼此的吸引力跟著變。月亮雖然小，但離地球近，它的潮汐效應約為太陽的 2.2 倍。</p>
+<ul>
+<li>一天當中有兩次高潮、兩次低潮。</li>
+<li>一個月當中有兩次大潮（spring tide）、兩次小潮（neap tide），大潮的潮汐效應約為小潮的 2.7 倍。</li>
+</ul>
+<div class="grav-widget" data-widget="tide"></div>
+
+<h3 id="_4">儀器漂移<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p>彈簧不是完美的：它會隨時間慢慢潛變，溫度與搬運時的震動也會影響它。結果是即使重力沒變，讀數也會慢慢偏移，這稱為儀器漂移（instrumental drift）。</p>
+<h3 id="_5">兩種修正方法<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>算理論潮汐</strong>：記錄每站的經緯度與觀測時間，用理論地潮公式算出潮汐效應再扣掉。這只處理潮汐，漂移還是要另外處理。</li>
+<li><strong>迴圈（loop）觀測</strong>：從基站出發，量完幾個測站後<strong>回到基站再量一次</strong>。基站的重力沒變，所以前後兩次讀數的差，就是這段時間內潮汐與漂移的總和。假設它隨時間直線變化，按時間比例分攤給中間的每一站。</li>
+</ol>
+<p>迴圈觀測同時處理潮汐與漂移，是野外最常用的做法。前提是迴圈不能太長：上面的互動圖可以看到，迴圈在 1 小時以內，潮汐幾乎是直線；拉長之後就不能再當成直線。</p>
+<p>漂移修正的實際算法（含可以改數字的算例）在<a href="practice.html#drift">第 4 章</a>。</p>
+<h2 id="_6">隨位置變的：四個修正<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<figure>
+  <img alt="重力資料處理流程圖" src="assets/fig/flow.svg" width="640" />
+<br />
+<figcaption>重力資料處理流程（依簡報第 18 頁重繪）。緯度與自由空間修正之後得到自由空間異常，再做布蓋與地形修正得到布蓋異常。</figcaption>
+</figure>
+<p>下面四個修正的公式裡，重力一律用 mGal；高程 <span class="arithmatex">\(h\)</span> 用公尺；密度 <span class="arithmatex">\(\rho\)</span> 用 g/cm³。</p>
+<h3 id="_7">緯度修正<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<p><strong>同樣在海平面，緯度越高重力越大；要比較不同緯度的測點，得先扣掉這個差。</strong></p>
+<p>原因有兩個，而且方向相同：</p>
+<ul>
+<li>地球不是正球體，赤道半徑比兩極半徑大。在赤道離地心比較遠，引力比較小。</li>
+<li>地球自轉產生離心力，在赤道最大、往兩極遞減到零。離心力抵消一部分引力。</li>
+</ul>
+<p>兩者加起來，赤道的重力比兩極小約 5,200 mGal。</p>
+<p>修正的做法是算出每個測點所在緯度的<strong>正常重力</strong>（也稱理論重力）<span class="arithmatex">\(g_n\)</span>，再從觀測值扣掉。目前用 1980 年大地參考系統（GRS80）的公式；GPS 使用的 WGS84 和它幾乎相同：</p>
+<div class="arithmatex">\[
+g_n = 978032.677\,\bigl(1 + 0.005279041\,\sin^2\varphi + 0.000023272\,\sin^4\varphi\bigr)\quad\text{mGal}
+\]</div>
+<p><span class="arithmatex">\(\varphi\)</span> 是測點緯度。帶數字：赤道（<span class="arithmatex">\(\varphi = 0\)</span>）是 978,032.7 mGal，北極是 983,218.5 mGal，北緯 25° 是 978,955.6 mGal。</p>
+<p>短測線可以直接用梯度。把上式對緯度微分，再換成南北向的距離：</p>
+<div class="arithmatex">\[
+\frac{\partial g_n}{\partial(\text{往北的距離})} \approx 0.812\,\sin 2\varphi\quad\text{mGal/km}
+\]</div>
+<p>在北緯 25° 約 0.62 mGal/km，也就是<strong>往北每 100 m 增加約 0.06 mGal</strong>。校園裡幾百公尺長的測線，這一項已經和要找的訊號差不多大，不能省略。</p>
+<h3 id="_8">自由空間修正<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<p><strong>測點越高，離地心越遠，重力越小：每升高 1 m 減少約 0.3086 mGal。</strong></p>
+<p>把地球看成質量集中在中心的球，<span class="arithmatex">\(g = GM/r^2\)</span>，對 <span class="arithmatex">\(r\)</span> 微分：</p>
+<div class="arithmatex">\[
+\frac{\partial g}{\partial r} = -\frac{2g}{r} \approx -\frac{2 \times 980{,}000\ \text{mGal}}{6{,}371{,}000\ \text{m}} \approx -0.308\ \text{mGal/m}
+\]</div>
+<p>考慮地球的形狀與自轉後，標準值是 0.3086 mGal/m。所以把高程 <span class="arithmatex">\(h\)</span> 的測點化算到基準面，要<strong>加上</strong></p>
+<div class="arithmatex">\[
+\Delta g_F = 0.3086\,h\quad\text{mGal}（h\ \text{以公尺計}）
+\]</div>
+<p>更完整的式子多保留一項（Dehlinger, 1978），高程很大時才有差別：</p>
+<div class="arithmatex">\[
+\Delta g_F = 2 g_0 \left(\frac{h}{r}\right)\left[1 - \frac{3}{2}\left(\frac{h}{r}\right) + \cdots\right]
+\]</div>
+<p>其中 <span class="arithmatex">\(g_0\)</span> 是基準面上的重力，<span class="arithmatex">\(r\)</span> 是該緯度的地球半徑，可由橢球的赤道半徑 <span class="arithmatex">\(a\)</span> 與扁率 <span class="arithmatex">\(f\)</span> 算出（Turcotte and Schubert, 1983）：</p>
+<div class="arithmatex">\[
+r_g = a\left[1 + \frac{(2f - f^2)\,\sin^2\varphi}{(1-f)^2}\right]^{-1/2}
+\]</div>
+<p>這個修正叫「自由空間」，是因為它<strong>只管高度，假裝測點和基準面之間是空的</strong>，沒有考慮中間的岩層。岩層的引力由下一個修正處理。</p>
+<h3 id="_9">布蓋修正<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<p><strong>測點和基準面之間有一層岩石，它的引力讓重力變大；布蓋修正把這層岩石的引力扣掉。</strong></p>
+<p>最簡單的做法是把這層岩石當成一塊水平方向無限延伸、厚度 <span class="arithmatex">\(h\)</span>、密度 <span class="arithmatex">\(\rho\)</span> 的平板。無限平板的引力和你離它多遠無關，只和厚度與密度有關：</p>
+<div class="arithmatex">\[
+\Delta g_B = 2\pi G\rho h = 0.04194\,\rho\,h\quad\text{mGal}（h\ \text{以公尺計}，\rho\ \text{以 g/cm}^3\ \text{計}）
+\]</div>
+<p><span class="arithmatex">\(\rho = 2.67\)</span> 時是每公尺 0.1120 mGal。布蓋修正要<strong>減去</strong>。</p>
+<div class="admonition note">
+<p class="admonition-title">0.04194 是怎麼來的</p>
+<p><span class="arithmatex">\(G = 6.6743\times10^{-11}\ \text{m}^3/(\text{kg}\cdot\text{s}^2)\)</span>。密度 1 g/cm³ = 1000 kg/m³，1 mGal = <span class="arithmatex">\(10^{-5}\)</span> m/s²，所以
+<span class="arithmatex">\(2\pi G \times 1000 / 10^{-5} = 0.04194\)</span>。課本常見的 0.04193 是用舊的 <span class="arithmatex">\(G\)</span> 算的，差別可以忽略。
+如果長度改用公里，常數變成 41.94；這是簡報與作業一用的單位。</p>
+</div>
+<p><strong>有限水平圓盤。</strong> 測點在高山或地形變化很快的地方時，地形修正只能做到有限的距離，用無限平板會和它對不上。這時把平板換成半徑 <span class="arithmatex">\(R\)</span> 的圓盤（Turcotte and Schubert, 1983），<span class="arithmatex">\(R\)</span> 取地形修正的範圍：</p>
+<div class="arithmatex">\[
+\Delta g_B = 2\pi G\rho \int_0^h \left[1 - \frac{y}{\sqrt{R^2 + y^2}}\right] dy
+= 2\pi G\rho\left[\,h + R - \sqrt{R^2 + h^2}\,\right]
+\]</div>
+<p><span class="arithmatex">\(R \to \infty\)</span> 時，後兩項互相抵消，就回到無限平板的 <span class="arithmatex">\(2\pi G\rho h\)</span>。</p>
+<h3 id="_10">地形修正<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
+<p><strong>測點周圍的山和谷都會讓讀數變小，所以地形修正的修正量永遠是正的（加回去）。</strong></p>
+<p>布蓋修正假設測點附近是平的，實際上有高有低：</p>
+<ul>
+<li><strong>旁邊有山</strong>：山在測點的上方，它的引力有向上的分量，把測點「往上拉」，向下的重力變小。</li>
+<li><strong>旁邊有谷</strong>：布蓋平板把谷也當成填滿岩石扣掉了，但那裡其實是空的，等於多扣。</li>
+</ul>
+<figure>
+  <img alt="自由空間、布蓋、地形三個修正的示意圖" src="assets/fig/corrections.svg" width="680" />
+<br />
+<figcaption>三個和高程有關的修正各自處理的部分（示意圖）。山把測站往上拉，谷是平板多扣的質量：兩者都讓修正前的值偏小，所以地形修正永遠是加回去。</figcaption>
+</figure>
+<p>實際計算時，把測點周圍切成一圈圈的同心環，每一環再切成 <span class="arithmatex">\(N\)</span> 個扇形格，估計每一格的平均高程和測點的高差 <span class="arithmatex">\(h_d\)</span>。內半徑 <span class="arithmatex">\(R_1\)</span>、外半徑 <span class="arithmatex">\(R_2\)</span> 的環上，一個扇形格的修正量是（Hammer, 1939）：</p>
+<div class="arithmatex">\[
+\Delta g_{TC} = \frac{2\pi G\rho}{N}\left(R_2 - R_1 + \sqrt{R_1^2 + h_d^2} - \sqrt{R_2^2 + h_d^2}\right)
+\]</div>
+<p>把所有格子加起來就是該測點的地形修正。式子裡 <span class="arithmatex">\(h_d\)</span> 是平方，所以不管那一格比測點高還是低，修正量都是正的。</p>
+<p>在平地做重力測量，通常可以略去地形修正；測點在地形起伏陡峻的地區，就一定要做。</p>
+<h2 id="_11">自由空間異常與布蓋異常<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h2>
+<p>把修正依序做完，會得到兩種重力異常。令 <span class="arithmatex">\(g_{obs}\)</span> 為修正過潮汐與漂移的觀測重力：</p>
+<div class="arithmatex">\[
+\begin{aligned}
+\text{自由空間異常}\quad \Delta g_{FA} &amp;= g_{obs} - g_n + 0.3086\,h \\[4pt]
+\text{布蓋異常}\quad \Delta g_{BA} &amp;= g_{obs} - g_n + 0.3086\,h - 0.04194\,\rho\,h + \Delta g_{TC}
+\end{aligned}
+\]</div>
+<h3 id="_12">帶數字算一站<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<p>下面是一個虛構的例題，用來熟悉每一步的大小與正負號。</p>
+<p>測站在北緯 24.97°、高程 150 m，觀測重力（已接到絕對重力點）是 978,930.00 mGal。地形平坦，不做地形修正。</p>
+<table>
+<thead>
+<tr>
+<th>步驟</th>
+<th>算式</th>
+<th>結果 (mGal)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正常重力 <span class="arithmatex">\(g_n\)</span></td>
+<td>GRS80 公式，<span class="arithmatex">\(\varphi = 24.97°\)</span></td>
+<td>978,953.49</td>
+</tr>
+<tr>
+<td>自由空間修正</td>
+<td><span class="arithmatex">\(0.3086 \times 150\)</span></td>
+<td>+46.29</td>
+</tr>
+<tr>
+<td><strong>自由空間異常</strong></td>
+<td><span class="arithmatex">\(978930.00 - 978953.49 + 46.29\)</span></td>
+<td><strong>+22.80</strong></td>
+</tr>
+<tr>
+<td>布蓋修正（ρ = 2.67）</td>
+<td><span class="arithmatex">\(0.04194 \times 2.67 \times 150\)</span></td>
+<td>−16.80</td>
+</tr>
+<tr>
+<td><strong>布蓋異常</strong>（ρ = 2.67）</td>
+<td><span class="arithmatex">\(22.80 - 16.80\)</span></td>
+<td><strong>+6.00</strong></td>
+</tr>
+</tbody>
+</table>
+<p>如果布蓋密度改用 2.00 g/cm³，布蓋修正變成 −12.58 mGal，布蓋異常變成 +10.22 mGal。<strong>同一筆資料，密度選得不同，布蓋異常差了 4 mGal。</strong> 這就是下一節的問題。</p>
+<div class="grav-widget" data-widget="corrections"></div>
+
+<div class="admonition tip">
+<p class="admonition-title">相對重力不必接到絕對值也能算</p>
+<p>相對重力儀量的是相對值。只要所有測站都對同一個基準（例如基站）計算，上面的式子照樣可以用，算出來的異常只差一個常數；異常的零點本來就是任意的。作業二就是這樣做。</p>
+</div>
+<h3 id="_13">兩種異常各看什麼<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>自由空間異常</strong>沒有扣掉地形的質量，所以大致跟著地形起伏：山高的地方值就高。</li>
+<li><strong>布蓋異常</strong>把基準面以上的岩層扣掉了，剩下的是基準面以下密度變化的效應，這才是探勘要解釋的對象。</li>
+</ul>
+<p>簡報第 19 頁把台灣的自由空間異常圖與布蓋異常圖並排，可以對照這兩個特徵。</p>
+<p>兩者一起看，還可以討論<strong>地殼均衡</strong>（簡報第 20 頁）。想像一座兩百公里寬的山：</p>
+<table>
+<thead>
+<tr>
+<th>情況</th>
+<th>自由空間異常</th>
+<th>布蓋異常</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>山只是「放在」均勻的地殼上，底下沒有補償</td>
+<td>很大的正值（山多出來的質量）</td>
+<td>接近 0</td>
+</tr>
+<tr>
+<td>山底下有低密度的「山根」伸進地函，達到均衡</td>
+<td>山的中央接近 0（多的質量和少的質量抵消），只在邊緣有起伏</td>
+<td>很大的負值（反映山根）</td>
+</tr>
+</tbody>
+</table>
+<p>所以大範圍的布蓋異常若在山區呈現很深的負值，通常代表山底下有山根；自由空間異常是否接近 0，則是判斷均衡與否的依據。</p>
+<h2 id="bouguer-density">布蓋密度怎麼選<a class="headerlink" href="#bouguer-density" title="Permanent link">&para;</a></h2>
+<p><strong>布蓋與地形修正都要假設一個「地表到基準面之間」的岩層密度。這個密度是我們選的，選錯會製造假異常。</strong></p>
+<ul>
+<li>常用地殼平均值 2.67 g/cm³。</li>
+<li>台灣西南部用 2.57（Yen &amp; Hsieh, 2010）；作業二的練習測線近地表是礫石層，用 2.0。</li>
+<li>一般的趨勢：越年輕、越鬆散的地層密度越低；越老、越壓密的密度越高。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>岩性</th>
+<th>密度 (g/cm³)</th>
+<th>出處</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>沖積層</td>
+<td>1.9</td>
+<td>台灣西南部（Hsieh, 1970）</td>
+</tr>
+<tr>
+<td>林口礫岩、近地表礫石層</td>
+<td>2.0</td>
+<td>同上；作業二練習測線約 1.95</td>
+</tr>
+<tr>
+<td>古亭坑層（泥岩）</td>
+<td>2.2</td>
+<td>台灣西南部（Hsieh, 1970）</td>
+</tr>
+<tr>
+<td>沉積層（砂岩、頁岩）</td>
+<td>2.25–2.35</td>
+<td>作業一設定</td>
+</tr>
+<tr>
+<td>熱液換質岩</td>
+<td>2.20–2.45</td>
+<td>作業一設定</td>
+</tr>
+<tr>
+<td>蛇紋岩</td>
+<td>2.55–2.65</td>
+<td>作業一設定</td>
+</tr>
+<tr>
+<td>基盤（火成／變質岩）</td>
+<td>2.62–2.72</td>
+<td>作業一設定</td>
+</tr>
+<tr>
+<td>石灰岩</td>
+<td>2.65–2.75</td>
+<td>作業一設定</td>
+</tr>
+<tr>
+<td>安山岩／玄武岩侵入體</td>
+<td>2.80–2.95</td>
+<td>作業一設定</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_14">選錯會怎樣<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h3>
+<p>假設真正的岩層密度是 <span class="arithmatex">\(\rho_{真}\)</span>，你用 <span class="arithmatex">\(\rho\)</span> 去修正。高程 <span class="arithmatex">\(h\)</span> 的測站會留下</p>
+<div class="arithmatex">\[
+0.04194\,(\rho_{真} - \rho)\,h
+\]</div>
+<p>的誤差。這個誤差和高程成正比，所以布蓋異常圖上會出現<strong>跟著地形起伏的假異常</strong>：</p>
+<ul>
+<li>密度選太小 → 岩層沒扣乾淨 → 布蓋異常和地形<strong>同向</strong>（山高值高）。</li>
+<li>密度選太大 → 扣過頭 → 布蓋異常和地形<strong>反向</strong>（山高值低）。</li>
+</ul>
+<p>反過來利用這一點，就是 <strong>Nettleton 法</strong>：試不同的密度，選讓布蓋異常和地形<strong>最不相關</strong>的那一個。</p>
+<div class="grav-widget" data-widget="nettleton"></div>
+
+<div class="admonition warning">
+<p class="admonition-title">單一密度不一定夠</p>
+<p>Nettleton 法有兩個假設。第一，整個測區的地表岩層可以用同一個密度代表；地表岩層密度變化很大的地方（例如火山區），單一密度本身就不夠。第二，地下真正的異常和地形無關；如果異常體剛好在山的正下方，它的訊號會被當成「跟著地形走的假異常」，求出來的密度就會偏掉。不論用哪個值，<strong>布蓋異常圖上一定要寫出用的密度</strong>。</p>
+</div>
+<h2 id="_15">重點整理<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h2>
+<ul>
+<li>讀數裡混了漂移、潮汐、緯度、高程、岩層、地形與地下構造的效應；重力修正就是把前六項去掉。</li>
+<li>潮汐與漂移隨時間變，用迴圈觀測（回到基站）一起處理；迴圈最好在 1 小時左右。</li>
+<li>緯度修正扣正常重力 <span class="arithmatex">\(g_n\)</span>；自由空間修正加 <span class="arithmatex">\(0.3086h\)</span>；布蓋修正減 <span class="arithmatex">\(0.04194\rho h\)</span>；地形修正永遠是加。</li>
+<li>每公尺高程，自由空間加布蓋合計約 0.20–0.23 mGal，所以高程一定要量準。</li>
+<li>布蓋密度是一個選擇，選錯會留下跟著地形走的假異常。</li>
+</ul>
+<details class="question">
+<summary>自我檢查</summary>
+<ol>
+<li>為什麼迴圈觀測可以同時修正潮汐與漂移？它的前提是什麼？</li>
+<li>測站 A 比測站 B 高 2 m，其他條件都一樣。只考慮自由空間效應，A 的讀數比 B 大還是小？差多少？</li>
+<li>布蓋密度用 2.0 g/cm³ 時，每公尺高程的「自由空間 + 布蓋」修正合計是多少？高程量錯 5 cm 會造成多大的誤差？</li>
+<li>一張布蓋異常圖上，山頂的值總是比山谷高。最可能的原因是什麼？</li>
+<li>地形修正為什麼永遠是正的？</li>
+</ol>
+<details class="success">
+<summary>參考答案</summary>
+<ol>
+<li>基站的重力不變，前後兩次讀數的差就是這段時間潮汐與漂移的總和，按時間比例分攤給各站。前提是這段時間內兩者都近似直線變化，所以迴圈不能太長。</li>
+<li>小。<span class="arithmatex">\(0.3086 \times 2 = 0.617\)</span> mGal。</li>
+<li><span class="arithmatex">\(0.3086 - 0.04194 \times 2.0 = 0.225\)</span> mGal/m；5 cm 約 0.011 mGal。</li>
+<li>布蓋密度選得太小，岩層的引力沒有扣乾淨，留下和地形同向的假異常。</li>
+<li>山在測點上方，引力有向上的分量；谷是布蓋平板多扣的質量。兩者都讓修正前的值偏小，所以都要加回去。</li>
+</ol>
+</details>
+</details>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到頂端
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="頁腳" >
+        
+          
+          <a href="measure.html" class="md-footer__link md-footer__link--prev" aria-label="上一頁: 1 怎麼量？">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一頁
+              </span>
+              <div class="md-ellipsis">
+                1 怎麼量？
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="processing.html" class="md-footer__link md-footer__link--next" aria-label="下一頁: 3 怎麼處理？">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一頁
+              </span>
+              <div class="md-ellipsis">
+                3 怎麼處理？
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.footer", "navigation.top", "toc.follow", "search.highlight", "content.tooltips"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u8907\u88fd", "clipboard.copy": "\u8907\u88fd", "search.result.more.one": "\u6b64\u9801\u5c1a\u6709 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.more.other": "\u6b64\u9801\u5c1a\u6709 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.none": "\u6c92\u6709\u7b26\u5408\u7684\u9805\u76ee", "search.result.one": "\u627e\u5230 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.other": "\u627e\u5230 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.placeholder": "\u6253\u5b57\u9032\u884c\u641c\u5c0b", "search.result.term.missing": "\u7f3a\u5c11\u5b57\u8a5e", "select.version": "\u9078\u64c7\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="assets/vendor/katex/katex.min.js"></script>
+      
+        <script src="assets/vendor/katex/auto-render.min.js"></script>
+      
+        <script src="assets/js/physics.js"></script>
+      
+        <script src="assets/js/plot.js"></script>
+      
+        <script src="assets/js/ui.js"></script>
+      
+        <script src="assets/js/data-field1202.js"></script>
+      
+        <script src="assets/js/widgets/shapes.js"></script>
+      
+        <script src="assets/js/widgets/superpose.js"></script>
+      
+        <script src="assets/js/widgets/nonunique.js"></script>
+      
+        <script src="assets/js/widgets/loop.js"></script>
+      
+        <script src="assets/js/widgets/nettleton.js"></script>
+      
+        <script src="assets/js/widgets/corrections.js"></script>
+      
+        <script src="assets/js/widgets/regional.js"></script>
+      
+        <script src="assets/js/widgets/fit.js"></script>
+      
+        <script src="assets/js/widgets/tide.js"></script>
+      
+        <script src="assets/js/init.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,91 @@
+/* 版面的小調整：內文字級、圖、首頁的章節卡片、影片。 */
+
+.md-typeset {
+  font-size: 0.82rem;
+  line-height: 1.8;
+}
+
+.md-typeset figure {
+  margin: 1.4em auto;
+}
+
+.md-typeset figure img {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.md-typeset figcaption {
+  max-width: 34rem;
+  margin: 0.5em auto 0;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.7rem;
+  font-style: normal;
+  line-height: 1.6;
+}
+
+.md-typeset table:not([class]) {
+  font-size: 0.72rem;
+}
+
+.md-typeset .arithmatex {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.md-typeset video {
+  width: 100%;
+  border-radius: 8px;
+  background: #000000;
+}
+
+.chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
+  gap: 0.8rem;
+  margin: 1.2em 0;
+}
+
+.md-typeset a.chapter-card {
+  display: block;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 8px;
+  color: var(--md-default-fg-color);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.md-typeset a.chapter-card:hover {
+  border-color: var(--md-accent-fg-color);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.chapter-card .chapter-number {
+  color: var(--md-default-fg-color--light);
+  font-size: 0.68rem;
+}
+
+.chapter-card strong {
+  display: block;
+  font-size: 0.95rem;
+  margin: 0.1rem 0 0.3rem;
+}
+
+.chapter-card span.chapter-summary {
+  color: var(--md-default-fg-color--light);
+  font-size: 0.72rem;
+  line-height: 1.6;
+}
+
+.unit-note {
+  color: var(--md-default-fg-color--light);
+  font-size: 0.72rem;
+}
+
+.md-typeset div.arithmatex {
+  margin: 0.7em 0;
+}
+
+.md-typeset .katex-display {
+  margin: 0.3em 0;
+}

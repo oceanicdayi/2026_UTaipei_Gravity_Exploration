@@ -1,0 +1,1438 @@
+
+<!doctype html>
+<html lang="zh-TW" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="地球物理探勘實習的重力探勘教材：怎麼量、量到什麼、怎麼處理、怎麼動手做、有什麼用途。">
+      
+      
+      
+      
+        <link rel="prev" href="fitting.html">
+      
+      
+        <link rel="next" href="glossary.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>公式與常數 - 重力探勘：原理、資料處理、實習與應用</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+        <script src="https://unpkg.com/iframe-worker/shim"></script>
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+    
+      <link rel="stylesheet" href="assets/css/site.css">
+    
+      <link rel="stylesheet" href="assets/css/widgets.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="deep-orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          跳轉到
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="頁首">
+    <a href="index.html" title="重力探勘：原理、資料處理、實習與應用" class="md-header__button md-logo" aria-label="重力探勘：原理、資料處理、實習與應用" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17.9 17.39c-.26-.8-1.01-1.39-1.9-1.39h-1v-3a1 1 0 0 0-1-1H8v-2h2a1 1 0 0 0 1-1V7h2a2 2 0 0 0 2-2v-.41a7.984 7.984 0 0 1 2.9 12.8M11 19.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.22.21-1.79L9 15v1a2 2 0 0 0 2 2m1-16A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            重力探勘：原理、資料處理、實習與應用
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              公式與常數
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="deep-orange"  aria-label="切換成深色"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切換成深色" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="deep-orange"  aria-label="切換成淺色"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切換成淺色" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜尋" placeholder="搜尋" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="搜尋">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清除" aria-label="清除" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜尋引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="導覽列" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="重力探勘：原理、資料處理、實習與應用" class="md-nav__button md-logo" aria-label="重力探勘：原理、資料處理、實習與應用" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17.9 17.39c-.26-.8-1.01-1.39-1.9-1.39h-1v-3a1 1 0 0 0-1-1H8v-2h2a1 1 0 0 0 1-1V7h2a2 2 0 0 0 2-2v-.41a7.984 7.984 0 0 1 2.9 12.8M11 19.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.22.21-1.79L9 15v1a2 2 0 0 0 2 2m1-16A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2"/></svg>
+
+    </a>
+    重力探勘：原理、資料處理、實習與應用
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首頁
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    五個問題
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    五個問題
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="measure.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1 怎麼量？
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="corrections.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2 量到什麼？
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="processing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3 怎麼處理？
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="practice.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4 怎麼動手做？
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="applications.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5 有什麼用途？
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    實習與作業
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    實習與作業
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="hw1.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    作業一：從重磁異常推測地下構造
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="hw2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    作業二：野外測線的剖面解釋
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="fitting.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    擬合到什麼程度？
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附錄
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    附錄
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    公式與常數
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="formulas.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    公式與常數
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        單位
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        常數
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        重力修正
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        簡單形狀
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        區域與剩餘異常
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        擬合的好壞
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#talwani-et-al-1959" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        二維多邊形（Talwani et al., 1959）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        三維逆推
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        密度參考值
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="glossary.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    名詞與參考文獻
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        單位
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        常數
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        重力修正
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        簡單形狀
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        區域與剩餘異常
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        擬合的好壞
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#talwani-et-al-1959" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        二維多邊形（Talwani et al., 1959）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        三維逆推
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        密度參考值
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="_1">公式與常數<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<p>這一頁把各章的公式集中在一起，方便做作業時查。每個公式的來由與算例在各章。</p>
+<div class="admonition danger">
+<p class="admonition-title">先確認長度單位</p>
+<p>重力一律用 mGal，密度用 g/cm³。<strong>長度有兩套</strong>：簡報與作業一用公里，作業二用公尺。常數差 1000 倍，不要混用。</p>
+</div>
+<h2 id="_2">單位<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>量</th>
+<th>關係</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Gal</td>
+<td>1 cm/s² = 10⁻² m/s²</td>
+</tr>
+<tr>
+<td>1 mGal</td>
+<td>10⁻³ Gal = 10⁻⁵ m/s²</td>
+</tr>
+<tr>
+<td>地表的 <span class="arithmatex">\(g\)</span></td>
+<td>約 978,000（赤道）到 983,000（兩極）mGal</td>
+</tr>
+<tr>
+<td>1 g/cm³</td>
+<td>1000 kg/m³</td>
+</tr>
+<tr>
+<td>萬有引力常數 <span class="arithmatex">\(G\)</span></td>
+<td><span class="arithmatex">\(6.6743\times10^{-11}\ \text{m}^3/(\text{kg}\cdot\text{s}^2)\)</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="_3">常數<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>常數</th>
+<th>長度用公里</th>
+<th>長度用公尺</th>
+<th>用在哪個公式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(2G\)</span></td>
+<td>13.35</td>
+<td>0.01335</td>
+<td>斷層階梯</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(2\pi G\)</span></td>
+<td>41.94</td>
+<td>0.04194</td>
+<td>水平圓柱、無限平板、布蓋修正</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\tfrac{4}{3}\pi G\)</span></td>
+<td>27.96</td>
+<td>0.02796</td>
+<td>球</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_4">重力修正<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<p class="unit-note">高程 h 用公尺；ρ 用 g/cm³；φ 是緯度。詳見第 2 章。</p>
+
+<table>
+<thead>
+<tr>
+<th>修正</th>
+<th>公式</th>
+<th>加或減</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>漂移與潮汐</td>
+<td>漂移率 = (回基站讀數 − 出發讀數) ÷ 經過時間；修正量 = 漂移率 × (該站時間 − 出發時間)</td>
+<td>讀數<strong>減</strong>修正量</td>
+</tr>
+<tr>
+<td>緯度（正常重力）</td>
+<td><span class="arithmatex">\(g_n = 978032.677\,(1 + 0.005279041\sin^2\varphi + 0.000023272\sin^4\varphi)\)</span></td>
+<td><strong>減</strong> <span class="arithmatex">\(g_n\)</span></td>
+</tr>
+<tr>
+<td>緯度（短測線的梯度）</td>
+<td>往北每公里增加 <span class="arithmatex">\(0.812\,\sin 2\varphi\)</span> mGal</td>
+<td>越北扣越多</td>
+</tr>
+<tr>
+<td>自由空間</td>
+<td><span class="arithmatex">\(\Delta g_F = 0.3086\,h\)</span></td>
+<td><strong>加</strong></td>
+</tr>
+<tr>
+<td>布蓋（無限平板）</td>
+<td><span class="arithmatex">\(\Delta g_B = 2\pi G\rho h = 0.04194\,\rho\,h\)</span></td>
+<td><strong>減</strong></td>
+</tr>
+<tr>
+<td>布蓋（有限圓盤，半徑 <span class="arithmatex">\(R\)</span>）</td>
+<td><span class="arithmatex">\(\Delta g_B = 2\pi G\rho\,[\,h + R - \sqrt{R^2+h^2}\,]\)</span></td>
+<td><strong>減</strong></td>
+</tr>
+<tr>
+<td>地形（一個扇形格）</td>
+<td><span class="arithmatex">\(\Delta g_{TC} = \dfrac{2\pi G\rho}{N}\left(R_2 - R_1 + \sqrt{R_1^2+h_d^2} - \sqrt{R_2^2+h_d^2}\right)\)</span></td>
+<td><strong>加</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="arithmatex">\[
+\begin{aligned}
+\text{自由空間異常} &amp;= g_{obs} - g_n + 0.3086\,h \\
+\text{布蓋異常} &amp;= g_{obs} - g_n + 0.3086\,h - 0.04194\,\rho\,h + \Delta g_{TC}
+\end{aligned}
+\]</div>
+<p>常用的數字：</p>
+<ul>
+<li>每升高 1 m：自由空間 −0.3086 mGal；1 m 厚的岩層（ρ = 2.67）+0.1120 mGal。</li>
+<li>自由空間加布蓋，每公尺高程 <span class="arithmatex">\(0.3086 - 0.04194\rho\)</span> mGal：ρ = 2.67 時 0.197，ρ = 2.0 時 0.225。</li>
+<li>1 cm 的高程誤差約造成 0.002 mGal 的誤差。</li>
+<li>在北緯 25° 附近，往北每 100 m 正常重力增加約 0.06 mGal。</li>
+</ul>
+<h2 id="_5">簡單形狀<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<p class="unit-note">x 是測點位置，x₀ 是物體或斷層的位置，Δρ = 物體 − 圍岩。詳見第 3 章。</p>
+
+<table>
+<thead>
+<tr>
+<th>形狀</th>
+<th>公式</th>
+<th>性質</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>球（3D）</td>
+<td><span class="arithmatex">\(\Delta g = \dfrac{4}{3}\pi G\,\Delta\rho\,R^3\,\dfrac{z}{\left[(x-x_0)^2+z^2\right]^{3/2}}\)</span></td>
+<td>半高半寬 ≈ <span class="arithmatex">\(0.77z\)</span></td>
+</tr>
+<tr>
+<td>水平圓柱（2D）</td>
+<td><span class="arithmatex">\(\Delta g = 2\pi G\,\Delta\rho\,R^2\,\dfrac{z}{(x-x_0)^2+z^2}\)</span></td>
+<td>半高半寬 = <span class="arithmatex">\(z\)</span></td>
+</tr>
+<tr>
+<td>斷層階梯</td>
+<td><span class="arithmatex">\(\Delta g = 2G\,\Delta\rho\,t\left[\dfrac{\pi}{2} + \arctan\dfrac{x-x_0}{z}\right]\)</span></td>
+<td>遠處兩側差 <span class="arithmatex">\(2\pi G\Delta\rho t\)</span>；落差 25%–75% 的寬度約 <span class="arithmatex">\(2z\)</span></td>
+</tr>
+<tr>
+<td>無限平板</td>
+<td><span class="arithmatex">\(\Delta g = 2\pi G\,\Delta\rho\,t\)</span></td>
+<td>和深度無關</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>球與圓柱的 <span class="arithmatex">\(z\)</span> 是中心深度；階梯的 <span class="arithmatex">\(z\)</span> 是中點深度（兩側界面深度的平均），<span class="arithmatex">\(t\)</span> 是落差。</li>
+<li>階梯的 <span class="arithmatex">\(\Delta\rho\)</span>：<span class="arithmatex">\(x_0\)</span> 右側（距離增加的方向）被較輕的物質取代時填負，被較重的取代時填正。</li>
+</ul>
+<h2 id="_6">區域與剩餘異常<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<div class="arithmatex">\[
+\text{布蓋異常} = \text{區域異常} + \text{剩餘異常},\qquad \lambda_c \ge 3\,Z_s\quad\text{（Jung, 1961）}
+\]</div>
+<p><span class="arithmatex">\(\lambda_c\)</span> 是低通濾波的截止波長，<span class="arithmatex">\(Z_s\)</span> 是剩餘異常來源的最大深度。</p>
+<h2 id="_7">擬合的好壞<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<div class="arithmatex">\[
+\text{RMS} = \sqrt{\frac{1}{N}\sum_{i=1}^{N}\left(d_i^{\,obs} - d_i^{\,cal}\right)^2},\qquad
+\chi = \sqrt{\frac{1}{N}\sum_{i=1}^{N}\left(\frac{d_i^{\,obs} - d_i^{\,cal}}{\sigma_i}\right)^{2}}
+\]</div>
+<ul>
+<li>χ 約 0.8–1.2 是參考目標；比 3σ 小的單點起伏不必解釋。</li>
+<li>只有隨機雜訊時，殘差同號最長的一段很少超過 <span class="arithmatex">\(\log_2 N + 3\)</span> 站。</li>
+</ul>
+<h2 id="talwani-et-al-1959">二維多邊形（Talwani et al., 1959）<a class="headerlink" href="#talwani-et-al-1959" title="Permanent link">&para;</a></h2>
+<div class="arithmatex">\[
+\Delta g = 2G\,\Delta\rho \sum_{i=1}^{n} W_i,\qquad
+W_i = a_i \sin\phi_i \cos\phi_i \left\{ (\theta_i - \theta_{i+1}) + \tan\phi_i\,
+\ln\!\left[\frac{\cos\theta_i\,(\tan\theta_i - \tan\phi_i)}{\cos\theta_{i+1}\,(\tan\theta_{i+1} - \tan\phi_i)}\right] \right\}
+\]</div>
+<p>符號說明與座標圖見<a href="processing.html">第 3 章</a>。</p>
+<h2 id="_8">三維逆推<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<div class="arithmatex">\[
+g_i = \sum_{j=1}^{n} \Delta\rho_j\, G \left(\frac{z_j\,dx\,dy\,dz}{R_j^{3}}\right),\qquad
+A\,x = b,\qquad \text{minimize}\ \lVert b - A\,x\rVert_2
+\]</div>
+<h2 id="_9">密度參考值<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
+<p>岩石的密度變化範圍很大，下面是教材裡出現的參考值（g/cm³）。</p>
+<table>
+<thead>
+<tr>
+<th>物質或岩性</th>
+<th>密度</th>
+<th>出處</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>空氣</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>水</td>
+<td>1.0</td>
+<td></td>
+</tr>
+<tr>
+<td>土壤</td>
+<td>約 1.9</td>
+<td>Telford et al. (1990)</td>
+</tr>
+<tr>
+<td>沖積層</td>
+<td>1.9</td>
+<td>台灣西南部（Hsieh, 1970）</td>
+</tr>
+<tr>
+<td>砂、礫石</td>
+<td>約 2.0</td>
+<td>Telford et al. (1990)</td>
+</tr>
+<tr>
+<td>林口礫岩</td>
+<td>2.0</td>
+<td>台灣西南部（Hsieh, 1970）</td>
+</tr>
+<tr>
+<td>黏土</td>
+<td>約 2.2</td>
+<td>Telford et al. (1990)</td>
+</tr>
+<tr>
+<td>古亭坑層（泥岩）</td>
+<td>2.2</td>
+<td>台灣西南部（Hsieh, 1970）</td>
+</tr>
+<tr>
+<td>混凝土</td>
+<td>約 2.3–2.4</td>
+<td>Telford et al. (1990)</td>
+</tr>
+<tr>
+<td>砂岩</td>
+<td>約 2.35</td>
+<td>Telford et al. (1990)</td>
+</tr>
+<tr>
+<td>頁岩</td>
+<td>約 2.4</td>
+<td>Telford et al. (1990)</td>
+</tr>
+<tr>
+<td>晚中新世基盤</td>
+<td>2.4–2.5</td>
+<td>台灣西南部（Hsieh, 1970）</td>
+</tr>
+<tr>
+<td>石灰岩</td>
+<td>約 2.55</td>
+<td>Telford et al. (1990)</td>
+</tr>
+<tr>
+<td>廬山層</td>
+<td>2.55</td>
+<td>台灣西南部（Hsieh, 1970）</td>
+</tr>
+<tr>
+<td>安山岩</td>
+<td>約 2.6</td>
+<td>Telford et al. (1990)</td>
+</tr>
+<tr>
+<td>花崗岩</td>
+<td>約 2.64</td>
+<td>Telford et al. (1990)</td>
+</tr>
+<tr>
+<td>地殼平均（常用的布蓋密度）</td>
+<td>2.67</td>
+<td></td>
+</tr>
+<tr>
+<td>玄武岩</td>
+<td>約 3.0</td>
+<td>Telford et al. (1990)</td>
+</tr>
+</tbody>
+</table>
+<p>作業一請用<a href="hw1.html">作業一的物性表</a>（那是合成測區的設定值）；作業二請用<a href="hw2.html">近地表物質的密度表</a>。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到頂端
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="頁腳" >
+        
+          
+          <a href="fitting.html" class="md-footer__link md-footer__link--prev" aria-label="上一頁: 擬合到什麼程度？">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一頁
+              </span>
+              <div class="md-ellipsis">
+                擬合到什麼程度？
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="glossary.html" class="md-footer__link md-footer__link--next" aria-label="下一頁: 名詞與參考文獻">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一頁
+              </span>
+              <div class="md-ellipsis">
+                名詞與參考文獻
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.footer", "navigation.top", "toc.follow", "search.highlight", "content.tooltips"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u8907\u88fd", "clipboard.copy": "\u8907\u88fd", "search.result.more.one": "\u6b64\u9801\u5c1a\u6709 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.more.other": "\u6b64\u9801\u5c1a\u6709 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.none": "\u6c92\u6709\u7b26\u5408\u7684\u9805\u76ee", "search.result.one": "\u627e\u5230 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.other": "\u627e\u5230 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.placeholder": "\u6253\u5b57\u9032\u884c\u641c\u5c0b", "search.result.term.missing": "\u7f3a\u5c11\u5b57\u8a5e", "select.version": "\u9078\u64c7\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="assets/vendor/katex/katex.min.js"></script>
+      
+        <script src="assets/vendor/katex/auto-render.min.js"></script>
+      
+        <script src="assets/js/physics.js"></script>
+      
+        <script src="assets/js/plot.js"></script>
+      
+        <script src="assets/js/ui.js"></script>
+      
+        <script src="assets/js/data-field1202.js"></script>
+      
+        <script src="assets/js/widgets/shapes.js"></script>
+      
+        <script src="assets/js/widgets/superpose.js"></script>
+      
+        <script src="assets/js/widgets/nonunique.js"></script>
+      
+        <script src="assets/js/widgets/loop.js"></script>
+      
+        <script src="assets/js/widgets/nettleton.js"></script>
+      
+        <script src="assets/js/widgets/corrections.js"></script>
+      
+        <script src="assets/js/widgets/regional.js"></script>
+      
+        <script src="assets/js/widgets/fit.js"></script>
+      
+        <script src="assets/js/widgets/tide.js"></script>
+      
+        <script src="assets/js/init.js"></script>
+      
+    
+  </body>
+</html>
