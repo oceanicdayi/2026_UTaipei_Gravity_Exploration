@@ -8,5 +8,6 @@ video/build/
 website/site/
 .claude/
 
-# 作業的 zip 由資料夾重建，勿入庫
+# 作業的 zip 由資料夾重建，勿入庫（網站下載用的三個 zip 除外：影片與作業檔需隨站發佈）
 *.zip
+!website/docs/downloads/*.zip
