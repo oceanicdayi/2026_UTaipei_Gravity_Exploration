@@ -1,0 +1,99 @@
+site_name: 重力探勘：原理、資料處理、實習與應用
+site_description: 地球物理探勘實習的重力探勘教材：怎麼量、量到什麼、怎麼處理、怎麼動手做、有什麼用途。
+docs_dir: docs
+site_dir: site
+use_directory_urls: false
+strict: true
+
+theme:
+  name: material
+  language: zh-TW
+  font: false
+  icon:
+    logo: material/earth
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: deep orange
+      toggle:
+        icon: material/weather-night
+        name: 切換成深色
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: deep orange
+      toggle:
+        icon: material/weather-sunny
+        name: 切換成淺色
+  features:
+    - navigation.sections
+    - navigation.footer
+    - navigation.top
+    - toc.follow
+    - search.highlight
+    - content.tooltips
+
+plugins:
+  - search:
+      lang: zh
+  - offline
+
+hooks:
+  - hooks.py
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+
+extra_css:
+  - assets/vendor/katex/katex.min.css
+  - assets/css/site.css
+  - assets/css/widgets.css
+
+extra_javascript:
+  - assets/vendor/katex/katex.min.js
+  - assets/vendor/katex/auto-render.min.js
+  - assets/js/physics.js
+  - assets/js/plot.js
+  - assets/js/ui.js
+  - assets/js/data-field1202.js
+  - assets/js/widgets/shapes.js
+  - assets/js/widgets/superpose.js
+  - assets/js/widgets/nonunique.js
+  - assets/js/widgets/loop.js
+  - assets/js/widgets/nettleton.js
+  - assets/js/widgets/corrections.js
+  - assets/js/widgets/regional.js
+  - assets/js/widgets/fit.js
+  - assets/js/widgets/tide.js
+  - assets/js/init.js
+
+nav:
+  - 首頁: index.md
+  - 五個問題:
+      - 1 怎麼量？: measure.md
+      - 2 量到什麼？: corrections.md
+      - 3 怎麼處理？: processing.md
+      - 4 怎麼動手做？: practice.md
+      - 5 有什麼用途？: applications.md
+  - 實習與作業:
+      - 作業一：從重磁異常推測地下構造: hw1.md
+      - 作業二：野外測線的剖面解釋: hw2.md
+      - 擬合到什麼程度？: fitting.md
+  - 附錄:
+      - 公式與常數: formulas.md
+      - 名詞與參考文獻: glossary.md

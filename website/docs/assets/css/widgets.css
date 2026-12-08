@@ -1,0 +1,328 @@
+/* 互動元件與圖表的樣式。顏色用角色變數，亮色與暗色各一組。 */
+
+.grav-widget,
+.grav-figure {
+  --gv-surface: #ffffff;
+  --gv-ink: #191919;
+  --gv-mute: #666666;
+  --gv-grid: #e7e7e7;
+  --gv-axis: #c2c2c2;
+  --gv-border: rgba(11, 11, 11, 0.12);
+  --gv-s1: #257de0;
+  --gv-s2: #f47230;
+  --gv-s3: #00b894;
+  --gv-earth: #ece3cf;
+  --gv-rock: #b9a98a;
+  --gv-wash: #f4f7fb;
+}
+
+[data-md-color-scheme="slate"] .grav-widget,
+[data-md-color-scheme="slate"] .grav-figure {
+  --gv-surface: #191919;
+  --gv-ink: #efefef;
+  --gv-mute: #9c9c9c;
+  --gv-grid: #303030;
+  --gv-axis: #474747;
+  --gv-border: rgba(255, 255, 255, 0.14);
+  --gv-s1: #338ced;
+  --gv-s2: #e76624;
+  --gv-s3: #00a888;
+  --gv-earth: #3a3327;
+  --gv-rock: #6b5f49;
+  --gv-wash: #22262c;
+}
+
+.grav-widget {
+  margin: 1.6em 0;
+  padding: 1rem 1.1rem 0.9rem;
+  border: 1px solid var(--gv-border);
+  border-left: 4px solid var(--gv-s1);
+  border-radius: 8px;
+  background: var(--gv-surface);
+  color: var(--gv-ink);
+  font-size: 0.72rem;
+}
+
+.grav-widget:empty::before {
+  content: "互動元件需要開啟 JavaScript 才能顯示。";
+  color: var(--gv-mute);
+}
+
+.gv-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+}
+
+.gv-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.2rem;
+  align-items: flex-end;
+  margin-bottom: 0.7rem;
+}
+
+.gv-control {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 11rem;
+  flex: 1 1 11rem;
+}
+
+.gv-control[hidden] {
+  display: none;
+}
+
+.gv-control-label {
+  color: var(--gv-mute);
+}
+
+.gv-control-label output {
+  color: var(--gv-ink);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.gv-control input[type="range"] {
+  width: 100%;
+  accent-color: var(--gv-s1);
+  margin: 0;
+}
+
+.gv-check {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+}
+
+.gv-check input {
+  accent-color: var(--gv-s1);
+  width: 1rem;
+  height: 1rem;
+}
+
+.gv-choice {
+  flex: 0 1 auto;
+}
+
+.gv-segments {
+  display: inline-flex;
+  border: 1px solid var(--gv-axis);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.gv-segment {
+  padding: 0.3rem 0.75rem;
+  background: transparent;
+  color: var(--gv-ink);
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+  border-right: 1px solid var(--gv-axis);
+}
+
+.gv-segment:last-child {
+  border-right: 0;
+}
+
+.gv-segment[aria-checked="true"] {
+  background: var(--gv-s1);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.gv-segment:focus-visible,
+.gv-control input:focus-visible {
+  outline: 2px solid var(--gv-s1);
+  outline-offset: 2px;
+}
+
+.gv-chart-caption {
+  color: var(--gv-mute);
+  margin: 0.5rem 0 0.1rem;
+}
+
+.gp-host {
+  position: relative;
+}
+
+.gp-plot svg {
+  display: block;
+  max-width: 100%;
+  touch-action: pan-y;
+}
+
+.gp-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+  color: var(--gv-mute);
+  min-height: 0.2rem;
+}
+
+.gp-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.gp-swatch {
+  display: inline-block;
+  width: 18px;
+  height: 0;
+  border-top: 3px solid currentColor;
+  vertical-align: middle;
+  margin-right: 0.3rem;
+}
+
+.gp-key .gp-swatch {
+  margin-right: 0;
+}
+
+.gp-swatch-dash {
+  border-top-style: dashed;
+}
+
+.gp-swatch-dot {
+  width: 9px;
+  height: 9px;
+  border: 0;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.gp-grid {
+  stroke: var(--gv-grid);
+  stroke-width: 1;
+}
+
+.gp-axis,
+.gp-tickmark {
+  stroke: var(--gv-axis);
+  stroke-width: 1;
+}
+
+.gp-tick,
+.gp-axis-title {
+  fill: var(--gv-mute);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.gp-label {
+  font-size: 12.5px;
+  paint-order: stroke;
+  stroke: var(--gv-surface);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+/* 寫在色塊上的字不要白邊。 */
+.gp-label.gp-plain {
+  stroke: none;
+}
+
+.gp-crossline {
+  stroke: var(--gv-mute);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.gp-tip {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid var(--gv-border);
+  border-radius: 6px;
+  background: var(--gv-surface);
+  color: var(--gv-ink);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.gp-tip-x {
+  color: var(--gv-mute);
+}
+
+.gv-readout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.7rem;
+}
+
+.gv-stat {
+  padding: 0.5rem 0.65rem;
+  border-radius: 6px;
+  background: var(--gv-wash);
+}
+
+.gv-stat-label,
+.gv-stat-note {
+  color: var(--gv-mute);
+}
+
+.gv-stat-value {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.gv-note {
+  margin: 0.7rem 0 0;
+  color: var(--gv-mute);
+  line-height: 1.6;
+}
+
+.gv-error {
+  color: #dc3c3d;
+}
+
+.gv-table-wrap {
+  overflow-x: auto;
+  margin-top: 0.6rem;
+}
+
+.gv-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+.gv-table th,
+.gv-table td {
+  padding: 0.25rem 0.5rem;
+  border-bottom: 1px solid var(--gv-grid);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.gv-table th:first-child {
+  text-align: left;
+}
+
+.gv-table thead th {
+  color: var(--gv-mute);
+  font-weight: 400;
+}
+
+.gv-table input {
+  width: 6.5rem;
+  padding: 0.15rem 0.3rem;
+  border: 1px solid var(--gv-axis);
+  border-radius: 4px;
+  background: var(--gv-surface);
+  color: var(--gv-ink);
+  font: inherit;
+  text-align: right;
+}
+
+/* 輸入有誤時，圖還是上一次的結果：調淡。 */
+.gv-chart.gv-stale {
+  opacity: 0.35;
+}

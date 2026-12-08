@@ -1,0 +1,12 @@
+# 教師版解答，不可公開
+解答與評分標準.docx
+
+# 產生物與快取
+__pycache__/
+*/__pycache__
+video/build/
+website/site/
+.claude/
+
+# 作業的 zip 由資料夾重建，勿入庫
+*.zip

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" font-family="'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif" font-size="15">
+  <title>彈簧重力儀的原理：重力變大，重錘被拉得更低</title>
+  <rect width="640" height="300" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#191919"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#dc3c3d"/>
+    </marker>
+  </defs>
+
+  <!-- 左：重力較小 -->
+  <text x="150" y="28" text-anchor="middle" font-weight="700">重力較小的地方</text>
+  <rect x="80" y="44" width="140" height="10" fill="#666666"/>
+  <polyline points="150,54 150,62 132,70 168,86 132,102 168,118 132,134 150,142 150,150" fill="none" stroke="#257de0" stroke-width="2.5"/>
+  <rect x="122" y="150" width="56" height="40" rx="4" fill="#f47230"/>
+  <text x="150" y="176" text-anchor="middle" fill="#ffffff" font-weight="700">m</text>
+  <line x1="150" y1="194" x2="150" y2="236" stroke="#dc3c3d" stroke-width="2.5" marker-end="url(#arrow-red)"/>
+  <text x="162" y="222" fill="#dc3c3d">m·g</text>
+
+  <!-- 右：重力較大 -->
+  <text x="430" y="28" text-anchor="middle" font-weight="700">重力較大的地方</text>
+  <rect x="360" y="44" width="140" height="10" fill="#666666"/>
+  <polyline points="430,54 430,62 412,72 448,92 412,112 448,132 412,152 430,162 430,170" fill="none" stroke="#257de0" stroke-width="2.5"/>
+  <rect x="402" y="170" width="56" height="40" rx="4" fill="#f47230"/>
+  <text x="430" y="196" text-anchor="middle" fill="#ffffff" font-weight="700">m</text>
+  <line x1="430" y1="214" x2="430" y2="268" stroke="#dc3c3d" stroke-width="2.5" marker-end="url(#arrow-red)"/>
+  <text x="442" y="248" fill="#dc3c3d">m·(g + Δg)</text>
+
+  <!-- 位移 Δx -->
+  <line x1="178" y1="150" x2="560" y2="150" stroke="#9c9c9c" stroke-width="1" stroke-dasharray="5 4"/>
+  <line x1="458" y1="170" x2="560" y2="170" stroke="#9c9c9c" stroke-width="1" stroke-dasharray="5 4"/>
+  <line x1="545" y1="150" x2="545" y2="170" stroke="#191919" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="556" y="140" fill="#191919">Δx</text>
+  <text x="556" y="196" fill="#666666" font-size="13">多伸長</text>
+  <text x="556" y="214" fill="#666666" font-size="13">一點點</text>
+
+  <text x="290" y="290" text-anchor="middle" fill="#191919">k·Δx = m·Δg　→　量 Δx，就知道 Δg</text>
+</svg>
