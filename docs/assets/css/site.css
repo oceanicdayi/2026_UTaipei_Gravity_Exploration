@@ -106,3 +106,255 @@
   color: var(--md-default-fg-color--light);
   margin-top: 0.4em;
 }
+
+/* ============================================================
+   水彩風格（watercolor）主題覆寫 —— 接在版面微調之後
+   原則：水彩只畫在「背景、邊框、標題、卡片」；
+   正文維持高對比深墨色、行距與版寬不變，確保可讀性。
+   ============================================================ */
+
+/* ---------- 色票 ---------- */
+:root {
+  --wc-paper:      #faf6ef;   /* 紙感底色（暖白） */
+  --wc-paper-warm: #f5efe3;
+  --wc-ink:        #33322e;   /* 正文墨色 */
+  --wc-ink-soft:   #5c574d;
+  --wc-blue:       #4a6d8c;   /* 遠山藍（主色） */
+  --wc-blue-deep:  #2f4d66;
+  --wc-teal:       #5d8f8a;   /* 湖水青 */
+  --wc-sand:       #c9a76a;   /* 沙金（強調） */
+  --wc-rose:       #c48a7a;   /* 淡赭 */
+  --wc-line:       rgba(74, 109, 140, 0.28);
+  --wc-shadow:     rgba(102, 108, 118, 0.16);
+}
+
+/* ---------- 深色模式：墨色紙感 ---------- */
+[data-md-color-scheme="slate"] {
+  --wc-paper:      #232420;
+  --wc-paper-warm: #1d1e1a;
+  --wc-ink:        #e6e1d4;
+  --wc-ink-soft:   #b3ad9e;
+  --wc-blue:       #8fb3cf;
+  --wc-blue-deep:  #a9c6dc;
+  --wc-teal:       #8cc0ba;
+  --wc-sand:       #d8bd86;
+  --wc-rose:       #d9a898;
+  --wc-line:       rgba(143, 179, 207, 0.22);
+  --wc-shadow:     rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- 整體紙面 ---------- */
+body {
+  background: var(--wc-paper);
+}
+
+/* 紙面的水彩暈染：四角淡藍與淡赭，極低不透明度，不干擾閱讀 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(48rem 30rem at -8% -12%,  rgba(74,109,140,.10), transparent 62%),
+    radial-gradient(40rem 26rem at 108% 6%,   rgba(93,143,138,.09), transparent 60%),
+    radial-gradient(44rem 30rem at -6% 104%,  rgba(196,138,122,.07), transparent 58%),
+    radial-gradient(46rem 28rem at 104% 100%, rgba(201,167,106,.08), transparent 60%);
+}
+[data-md-color-scheme="slate"] body::before {
+  background:
+    radial-gradient(48rem 30rem at -8% -12%,  rgba(143,179,207,.07), transparent 62%),
+    radial-gradient(40rem 26rem at 108% 6%,   rgba(140,192,186,.06), transparent 60%),
+    radial-gradient(44rem 30rem at -6% 104%,  rgba(217,168,152,.05), transparent 58%),
+    radial-gradient(46rem 28rem at 104% 100%, rgba(216,189,134,.06), transparent 60%);
+}
+
+/* 內容主體浮在紙面之上 */
+.md-container { background: transparent; }
+.md-main { z-index: 1; position: relative; }
+
+/* ---------- 頁首：水彩橫帶 ---------- */
+.md-header {
+  background: linear-gradient(100deg,
+      var(--wc-blue-deep) 0%, var(--wc-blue) 38%,
+      var(--wc-teal) 72%, var(--wc-blue-deep) 100%);
+  box-shadow: 0 2px 14px var(--wc-shadow), inset 0 -1px 0 rgba(255,255,255,.14);
+}
+.md-header .md-header__title { font-weight: 600; letter-spacing: .04em; }
+
+/* 側邊導覽：水彩標籤感 */
+.md-nav__link { border-radius: 6px 10px 10px 6px; }
+.md-nav__item--active > .md-nav__link,
+.md-nav__link:hover {
+  background: linear-gradient(90deg, rgba(74,109,140,.14), rgba(74,109,140,.02) 85%);
+}
+.md-nav__item--active > .md-nav__link {
+  color: var(--wc-blue-deep);
+  font-weight: 600;
+  border-left: 3px solid var(--wc-teal);
+}
+[data-md-color-scheme="slate"] .md-nav__item--active > .md-nav__link {
+  color: var(--wc-blue-deep);
+}
+
+/* ---------- 標題與正文：墨色高對比 ---------- */
+.md-typeset { color: var(--wc-ink); }
+.md-typeset h1 { color: var(--wc-blue-deep); position: relative; padding-bottom: .35em; }
+.md-typeset h1::after {
+  /* 標題下的水彩筆觸橫帶 */
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 8.5rem; height: .42em;
+  background:
+    radial-gradient(1.6rem .38em at 12% 55%, var(--wc-teal), transparent 70%),
+    radial-gradient(2.0rem .40em at 45% 60%, var(--wc-blue), transparent 72%),
+    radial-gradient(2.0rem .42em at 78% 50%, var(--wc-sand), transparent 70%);
+  opacity: .8;
+  border-radius: 50%;
+}
+.md-typeset h2 {
+  color: var(--wc-blue-deep);
+  border-left: .34rem solid var(--wc-teal);
+  padding-left: .6em;
+}
+.md-typeset h3 { color: var(--wc-teal); }
+[data-md-color-scheme="slate"] .md-typeset h2 { color: var(--wc-blue-deep); }
+.md-typeset strong { color: var(--wc-blue-deep); }
+[data-md-color-scheme="slate"] .md-typeset strong { color: var(--wc-sand); }
+.md-typeset a { color: var(--wc-blue); }
+.md-typeset a:hover { color: var(--wc-blue-deep); }
+[data-md-color-scheme="slate"] .md-typeset a { color: var(--wc-blue); }
+[data-md-color-scheme="slate"] .md-typeset a:hover { color: var(--wc-sand); }
+
+/* ---------- 引用：水洗便箋 ---------- */
+.md-typeset blockquote {
+  background: linear-gradient(115deg, rgba(93,143,138,.10), rgba(93,143,138,.02) 70%);
+  border-left: 3px solid var(--wc-teal);
+  border-radius: 2px 12px 12px 2px;
+  color: var(--wc-ink-soft);
+  box-shadow: 2px 3px 0 var(--wc-shadow);
+}
+
+/* ---------- 圖片：白邊紙片，微斜貼在畫紙上 ---------- */
+.md-typeset figure img,
+.md-typeset figure.field-record img {
+  border: 6px solid #fff;
+  border-radius: 3px;
+  background: #fff;
+  box-shadow: 0 2px 6px var(--wc-shadow), 0 10px 26px var(--wc-shadow);
+  transform: rotate(-.35deg);
+}
+.md-typeset figure:nth-of-type(2n) img { transform: rotate(.35deg); }
+.md-typeset figure.field-record { max-width: 430px; }
+.md-typeset video { border: 6px solid #fff; box-shadow: 0 8px 24px var(--wc-shadow); border-radius: 3px; }
+
+/* ---------- 首頁章節卡片：水彩洗染 + 墨邊 ---------- */
+.md-typeset a.chapter-card {
+  position: relative;
+  border: 1.5px solid var(--wc-line);
+  border-radius: 10px 16px 10px 16px;
+  background:
+    linear-gradient(150deg, rgba(74,109,140,.07), transparent 42%),
+    linear-gradient(210deg, rgba(201,167,106,.08), transparent 40%),
+    var(--wc-paper-warm);
+  box-shadow: 3px 4px 0 rgba(102,108,118,.12);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.md-typeset a.chapter-card:hover {
+  transform: translateY(-3px) rotate(-.3deg);
+  box-shadow: 4px 7px 0 rgba(102,108,118,.16);
+  border-color: var(--wc-teal);
+}
+.chapter-card .chapter-number { color: var(--wc-sand); font-weight: 700; letter-spacing: .12em; }
+.chapter-card strong { color: var(--wc-blue-deep); }
+[data-md-color-scheme="slate"] .chapter-card strong { color: var(--wc-blue-deep); }
+
+/* ---------- 表格：細墨線 + 淡洗染表頭 ---------- */
+.md-typeset .md-typeset__table-wrap,
+.md-typeset table:not([class]) {
+  background: var(--wc-paper-warm);
+}
+.md-typeset table:not([class]) {
+  border: 1px solid var(--wc-line);
+  border-radius: 8px;
+}
+.md-typeset table:not([class]) th {
+  background: linear-gradient(120deg, rgba(74,109,140,.14), rgba(93,143,138,.10));
+  color: var(--wc-blue-deep);
+}
+[data-md-color-scheme="slate"] .md-typeset table:not([class]) th { color: var(--wc-blue-deep); }
+
+/* ---------- 提示框：水彩標籤 ---------- */
+.md-typeset .admonition,
+.md-typeset details {
+  border: 1.5px solid var(--wc-line);
+  border-radius: 8px 14px 8px 14px;
+  background: var(--wc-paper-warm);
+  box-shadow: 2px 3px 0 var(--wc-shadow);
+}
+[data-md-color-scheme="slate"] .md-typeset .admonition-title,
+[data-md-color-scheme="slate"] .md-typeset details > summary { color: var(--wc-ink); }
+.md-typeset .admonition .md-typeset,
+.md-typeset details .md-typeset { color: var(--wc-ink); }
+.md-typeset .note > .admonition-title,
+.md-typeset details.note > summary {
+  background: rgba(74,109,140,.14);
+  color: var(--wc-blue-deep);
+  border-bottom: 1px dashed var(--wc-line);
+}
+.md-typeset .warning > .admonition-title,
+.md-typeset details.warning > summary {
+  background: rgba(196,138,122,.16);
+  color: #9c5344;
+  border-bottom: 1px dashed rgba(196,138,122,.4);
+}
+[data-md-color-scheme="slate"] .md-typeset .warning > .admonition-title,
+[data-md-color-scheme="slate"] .md-typeset details.warning > summary { color: var(--wc-rose); }
+.md-typeset .success > .admonition-title,
+.md-typeset details.success > summary {
+  background: rgba(93,143,138,.14);
+  color: var(--wc-teal);
+  border-bottom: 1px dashed var(--wc-line);
+}
+
+/* ---------- 按鈕：刷邊紙籤 ---------- */
+.md-typeset .md-button {
+  border: 1.5px solid var(--wc-blue-deep);
+  border-radius: 12px 6px 12px 6px;
+  background: rgba(74,109,140,.10);
+  color: var(--wc-blue-deep);
+  box-shadow: 2px 2px 0 var(--wc-shadow);
+}
+.md-typeset .md-button:hover {
+  background: var(--wc-blue);
+  border-color: var(--wc-blue);
+  color: #fff;
+}
+.md-button--primary {
+  background: linear-gradient(120deg, var(--wc-blue), var(--wc-teal)) !important;
+  color: #fff !important;
+  border-color: var(--wc-blue-deep);
+}
+
+/* ---------- 互動元件框：淡紙面 ---------- */
+.md-typeset .grav-widget {
+  background: rgba(255,255,255,.55);
+  border: 1px solid var(--wc-line);
+  border-radius: 10px;
+  box-shadow: 2px 3px 0 var(--wc-shadow);
+}
+[data-md-color-scheme="slate"] .md-typeset .grav-widget {
+  background: rgba(255,255,255,.045);
+}
+
+/* ---------- 頁尾：水彩收邊 ---------- */
+.md-footer {
+  background: linear-gradient(100deg, var(--wc-blue-deep), var(--wc-blue) 55%, var(--wc-teal));
+}
+.md-footer-meta { background: rgba(0,0,0,.14); }
+.md-copyright, .md-footer-meta > .md-footer-meta__inner { color: rgba(255,255,255,.75); }
+.md-footer a, .md-footer__link, .md-footer-nav__link, .md-copyright a { color: #ffe9c4; }
+.md-footer a:hover { color: #ffffff; }
+
+.md-top { background: var(--wc-teal); color: #fff; border-radius: 8px 12px 8px 12px; }
