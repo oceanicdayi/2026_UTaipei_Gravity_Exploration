@@ -89,3 +89,20 @@
 .md-typeset .katex-display {
   margin: 0.3em 0;
 }
+
+/* 野外紀錄表照片 */
+.md-typeset figure.field-record {
+  max-width: 420px;
+  margin: 1em auto;
+  text-align: center;
+}
+.md-typeset figure.field-record img {
+  width: 100%;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 6px;
+}
+.md-typeset figure.field-record figcaption {
+  font-size: 0.75rem;
+  color: var(--md-default-fg-color--light);
+  margin-top: 0.4em;
+}
