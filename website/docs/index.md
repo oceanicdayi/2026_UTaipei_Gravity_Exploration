@@ -10,8 +10,8 @@
   你的瀏覽器不能播放影片，請改用下方的連結下載。
 </video>
 
-影片用十分鐘把五個問題走一遍，適合在讀各章之前先看。旁白是電腦合成語音，畫面是示意動畫。
-<a href="downloads/gravity-intro.mp4" download>下載影片（MP4，約 24 MB）</a>
+影片用不到十分鐘把五個問題走一遍，適合在讀各章之前先看。旁白是電腦合成語音，畫面是示意動畫。
+<a href="downloads/gravity-intro.mp4" download>下載影片（MP4，約 21 MB）</a>
 
 ## 五個問題
 

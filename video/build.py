@@ -1,6 +1,7 @@
 """一鍵製作教學影片：配音 → 時間軸 → 畫面 → 合成。
 
-用法：python video/build.py [--rate -1] [--voice "Microsoft Hanhan Desktop"] [--only 場景鍵 …]
+用法：python video/build.py [--engine neural|sapi] [--voice 語音名] [--rate 語速] [--only 場景鍵 …]
+配音預設用神經網路語音（tts_neural.py，要連網）；--engine sapi 改用 Windows 內建語音（離線可用，較生硬）。
 輸出：video/out/重力探勘_十分鐘入門.mp4、同名 .srt、時間軸 timeline.json
 """
 from __future__ import annotations
@@ -9,6 +10,7 @@ import argparse
 import json
 import logging
 import subprocess
+import sys
 from multiprocessing import Pool
 from pathlib import Path
 
@@ -19,6 +21,11 @@ HERE = Path(__file__).resolve().parent
 BUILD = HERE / "build"
 OUT = HERE / "out"
 NAME = "重力探勘_十分鐘入門"
+# 兩種配音引擎的預設語音與語速。neural 的語速是百分比；sapi 是 -10 到 10 的級數。
+ENGINES = {
+    "neural": {"voice": "zh-TW-HsiaoChenNeural", "rate": -6},
+    "sapi": {"voice": "Microsoft Hanhan Desktop", "rate": -1},
+}
 log = logging.getLogger("build")
 
 
@@ -28,11 +35,15 @@ def run(command: list[str]) -> None:
         raise RuntimeError(f"{command[0]} 失敗：\n{result.stderr[-2000:]}")
 
 
-def synthesize(voice: str, rate: int) -> None:
+def synthesize(engine: str, voice: str, rate: int) -> None:
     lines = BUILD / "lines.json"
     timeline.export_lines(lines)
-    run(["pwsh", "-NoProfile", "-File", str(HERE / "tts.ps1"), "-Lines", str(lines),
-         "-OutDir", str(BUILD / "voice"), "-Voice", voice, "-Rate", str(rate)])
+    if engine == "neural":
+        run([sys.executable, str(HERE / "tts_neural.py"), str(lines), str(BUILD / "voice"),
+             "--voice", voice, "--rate", str(rate)])
+    else:
+        run(["pwsh", "-NoProfile", "-File", str(HERE / "tts.ps1"), "-Lines", str(lines),
+             "-OutDir", str(BUILD / "voice"), "-Voice", voice, "-Rate", str(rate)])
 
 
 def render_scenes(timings, only: list[str]) -> list[Path]:
@@ -62,14 +73,17 @@ def assemble(paths: list[Path], narration: Path, output: Path) -> None:
 def main() -> int:
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     parser = argparse.ArgumentParser()
-    parser.add_argument("--voice", default="Microsoft Hanhan Desktop")
-    parser.add_argument("--rate", type=int, default=-1)
+    parser.add_argument("--engine", choices=sorted(ENGINES), default="neural")
+    parser.add_argument("--voice", help="語音名稱；不給就用該引擎的預設")
+    parser.add_argument("--rate", type=int, help="語速；neural 是百分比（-6 表示慢 6%%），sapi 是 -10 到 10")
     parser.add_argument("--only", nargs="*", default=[], help="只重畫這些場景（其餘沿用舊檔）")
     args = parser.parse_args()
     BUILD.mkdir(exist_ok=True)
     OUT.mkdir(exist_ok=True)
 
-    synthesize(args.voice, args.rate)
+    defaults = ENGINES[args.engine]
+    synthesize(args.engine, args.voice or defaults["voice"],
+               defaults["rate"] if args.rate is None else args.rate)
     timings, track = timeline.build(BUILD / "voice")
     total = timings[-1].start + timings[-1].duration
     log.info("片長 %d:%04.1f，%d 句", total // 60, total % 60, sum(len(s.lines) for s in timings))

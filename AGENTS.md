@@ -50,12 +50,14 @@ python tests/check_site.py             # 用瀏覽器開每一頁：數學式、
 
 ## 教學影片（`video/`）
 
-《重力探勘 十分鐘入門》：旁白＋自繪動畫＋字幕，全部由程式產生，不用外部服務。
+《重力探勘 十分鐘入門》：旁白＋自繪動畫＋字幕，全部由程式產生。只有配音會連到外部服務（見下表 `tts_neural.py`）。
 流程參考 `AI劇本動畫製作流程_SKILL.md` 的階段（逐句劇本 → 畫面 → 配音 → 字幕 → 合成 → 檢查），
 但那份流程的 Mac mini、Flow/Veo、ElevenLabs、LINE 這台機器都沒有，改用本機工具。
 
 ```powershell
-python video/build.py            # 配音 → 時間軸 → 畫面 → 合成（約 5–10 分鐘）
+python video/build.py            # 配音 → 時間軸 → 畫面 → 合成（約 5–10 分鐘；配音要連網）
+python video/build.py --engine sapi   # 沒有網路時：改用 Windows 內建語音（生硬，只當備援）
+python video/build.py --voice zh-TW-HsiaoYuNeural --rate -4   # 換語音、調語速（百分比）
 python video/build.py --only s5_model   # 只重畫某一場，其餘沿用舊檔
 python video/preview.py s4_space # 把某一場每句台詞的畫面拼成圖，檢查版面
 python video/qc.py               # 片長、凍結、黑畫面、音量、無聲檢查＋縮圖總覽
@@ -64,11 +66,15 @@ python video/qc.py               # 片長、凍結、黑畫面、音量、無聲
 | 檔案 | 內容 |
 | --- | --- |
 | `script.py` | 逐句劇本。`{字幕|讀法}` 表示字幕和配音唸法不同（數字、單位） |
-| `tts.ps1` | Windows 內建語音（預設 Hanhan，語速 −1）逐句合成 wav |
+| `tts_neural.py` | 預設的配音：神經網路語音（`edge-tts` 套件，預設 `zh-TW-HsiaoChenNeural`、語速 −6%）逐句合成 wav。走 Microsoft Edge「大聲朗讀」的線上服務，不用金鑰；**台詞文字會送到 Microsoft**，所以劇本裡不要寫人名等個資 |
+| `tts.ps1` | 備援的配音：Windows 內建語音（Hanhan），離線可用但很生硬 |
 | `timeline.py` | 由每句配音長度排時間軸；用陣列索引放配音，輸出旁白音軌與 SRT |
 | `canvas.py`、`physics.py` | 繪圖工具（16×9 座標）；重力公式與 12/2 實習資料 |
 | `scenes_a/b/c/d.py` | 九個場景的動畫。畫面用 `cue.s(i)`（第 i 句開始的時間）對台詞 |
 | `render.py`、`build.py` | 逐格畫圖送 ffmpeg；場景平行算、串接、混音 |
+
+影片另外需要 `numpy`、`matplotlib`、`edge-tts` 與 ffmpeg。可選的語音：`zh-TW-HsiaoChenNeural`（預設）、`zh-TW-HsiaoYuNeural`（較慢）、`zh-TW-YunJheNeural`（男聲；2026-12-09 測試時服務端常失敗）。
+沒有人聽過成品之前不算驗收：`qc.py` 只查片長、靜音、凍結，查不出唸錯字。改了讀法要請人實際聽一次。
 
 改台詞只改 `script.py`；時間軸會自動重排，但場景裡的 `cue.s(i)` 是用句子編號對的，
 **增刪句子後要檢查該場景的編號**（用 `preview.py` 看）。
