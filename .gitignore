@@ -5,6 +5,9 @@
 __pycache__/
 */__pycache__
 video/build/
+video/flow_trailer/build/
+video/flow_trailer/assets/bgm.wav
+video/flow_trailer/out/重力探勘_前導短片.mp4
 website/site/
 .claude/
 

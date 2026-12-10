@@ -1,0 +1,113 @@
+{
+  "title": "重力探勘：看見地底的力量",
+  "subtitle": "地球物理探勘實習・前導短片",
+  "output_name": "重力探勘_前導短片",
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": 0,
+  "style_bible": "High-end cinematic scientific documentary 3D visualization in the style of BBC Earth and National Geographic, ultra-clean photorealistic textures, cohesive deep sapphire blue and warm golden amber color palette, soft volumetric lighting, smooth steady cinematic camera movement, 16:9 widescreen, sharp focus, strictly no text, no letters, no numbers, no labels, no UI overlays, no watermarks.",
+  "shots": [
+    {
+      "id": "s01_open",
+      "badge": "",
+      "title_card": "重力探勘\n看見地底的力量",
+      "subtitle_card": "地球物理探勘實習・前導短片",
+      "lines": [
+        "你腳下的土地，藏著看不見的構造。",
+        "重力探勘，用最細微的引力變化掃描地底。"
+      ],
+      "image_prompt": "Sweeping high-altitude aerial view descending toward lush emerald green mountains and dramatic coastline of Taiwan at golden sunrise, delicate translucent sapphire blue and warm golden gravity field grid lines softly shimmering over the landscape, atmospheric mist in valleys, ultra-detailed photorealistic scientific documentary CGI",
+      "video_prompt": "Slow cinematic aerial push-in descending from high above Earth's glowing horizon toward lush green mountain ridges and dramatic coastline, subtle translucent sapphire-blue and warm golden gravitational contour wave lines gently rippling over the terrain in golden sunrise light, smooth steady drone motion, BBC Earth scientific documentary aesthetic, strictly no text, no numbers, no labels, no watermark"
+    },
+    {
+      "id": "s02_density",
+      "badge": "01｜怎麼量？",
+      "lines": [
+        "地下有較重的岩石，地表重力就會多一點點。",
+        "但我們找的異常，常不到重力的百萬分之一。"
+      ],
+      "image_prompt": "Clean 3D geological cross-section diorama floating against a sleek dark slate-blue studio background, grassy green surface on top, layered warm earth-tone sedimentary rock strata below, with a dense dark crystalline metallic-mineral rock intrusion buried inside the middle layer, and a smooth luminous cyan gravity arch glowing gently above the surface directly over the dense rock",
+      "video_prompt": "Smooth slow orbital dolly around a sleek 3D photorealistic geological cross-section cutaway block, layered warm brown sedimentary rock strata with a dense dark shimmering heavy rock body glowing subtly deep underground, delicate translucent sapphire-blue energy streamlines curving downward into the dense rock while a luminous smooth cyan curve rises gently above the grassy surface, scientific documentary 3D visualization, strictly no text, no numbers, no labels, no watermark"
+    },
+    {
+      "id": "s03_cg6",
+      "badge": "01｜怎麼量？",
+      "lines": [
+        "這麼小的差異，要靠精密的相對重力儀。",
+        "用極細石英彈簧與電壓平衡，量出兩點重力差。"
+      ],
+      "image_prompt": "Macro cinematic close-up of a sleek compact modern yellow-and-black portable geophysical gravimeter mounted on a brushed silver tripod along a scenic sunlit mountain trail in Taiwan, soft bokeh forest background, crisp golden morning sunlight, shallow depth of field, documentary film photography",
+      "video_prompt": "Smooth cinematic close-up camera glide around a sleek compact modern scientific gravimeter resting steadily on a silver tripod on a misty sunlit mountain trail, gently transitioning into a breathtaking macro view of a delicate translucent crystal quartz micro-spring suspending a tiny gleaming metallic sphere oscillating minutely inside a pristine glass optical chamber bathed in sapphire-blue laser light, photorealistic documentary style, strictly no text, no numbers, no screens, no watermark"
+    },
+    {
+      "id": "s04_tide_drift",
+      "badge": "02｜量到什麼？",
+      "lines": [
+        "儀器不動，讀數也會因潮汐和漂移而變。",
+        "野外得走迴圈回基站，把時間誤差精準扣掉。"
+      ],
+      "image_prompt": "Breathtaking cinematic space visualization of a richly detailed photorealistic Earth and luminous Moon in deep velvety space, translucent sapphire-blue tidal force wave rings softly embracing Earth's oceans and crust toward the Moon, dramatic sunlit planetary rim, documentary 3D CGI",
+      "video_prompt": "Slow majestic cinematic tracking shot in deep starry space showing Earth rotating gently as the luminous Moon orbits past, delicate translucent glowing cyan gravitational tidal waves softly pulsing and stretching across Earth's surface toward the Moon, warm sunlight catching the atmospheric rim, BBC Earth scientific documentary 3D animation, strictly no text, no numbers, no labels, no watermark"
+    },
+    {
+      "id": "s05_elevation",
+      "badge": "02｜量到什麼？",
+      "lines": [
+        "緯度、高程和旁邊的山谷，也都會干擾讀數。",
+        "高度差一公分，重力差{0.003|零點零零三}毫伽，修正不能馬虎。"
+      ],
+      "image_prompt": "Photorealistic 3D topographic cutaway of a rugged sunlit green mountain peak beside a deep carved river valley, delicate glowing golden vertical elevation laser planes and subtle curving sapphire-blue gravitational attraction arcs pulling gently toward the massive mountain slope, crisp scientific documentary lighting",
+      "video_prompt": "Slow cinematic aerial dolly across a photorealistic 3D topographic mountain ridge and deep valley cutaway in crisp morning light, glowing translucent golden elevation contour planes scanning smoothly upward from valley floor to summit while subtle sapphire-blue gravity attraction arcs shimmer toward the massive mountain peaks, National Geographic 3D scientific visualization, strictly no text, no numbers, no labels, no watermark"
+    },
+    {
+      "id": "s06_regional",
+      "badge": "03｜怎麼處理？",
+      "lines": [
+        "修正出布蓋異常後，還要拆開深層與淺層訊號。",
+        "扣掉寬緩的區域背景，淺層目標才會浮現。"
+      ],
+      "image_prompt": "Sleek futuristic 3D translucent geological volume model in a dark studio, showing two distinct luminous contour surfaces floating cleanly above layered bedrock: a broad gentle warm-amber wave representing deep structure, and a crisp focused electric-cyan peak rising above a shallow subsurface anomaly",
+      "video_prompt": "Smooth steady camera push-in on a sleek 3D translucent geological cutaway block illuminated in dark slate-blue studio lighting, a broad gently undulating warm-amber glowing surface slowly separates downward while a sharp focused luminous cyan wave peak smoothly lifts and brightens above a shallow subsurface rock structure, clean scientific visualization CGI, strictly no text, no numbers, no labels, no watermark"
+    },
+    {
+      "id": "s07_nonunique",
+      "badge": "03｜怎麼處理？",
+      "lines": [
+        "我們用球體、圓柱和斷層階梯推算地下形狀。",
+        "但不同組合曲線可能相同，必須靠地質資料約束。"
+      ],
+      "image_prompt": "Minimalist 3D translucent crystal geological cube showing a smooth underground glowing sphere suspended in layered strata, with a single symmetrical luminous sapphire-blue bell-shaped wave surface hovering peacefully above the flat top, sleek scientific CGI aesthetic",
+      "video_prompt": "Smooth steady cinematic dolly around a sleek 3D translucent geological cutaway block, inside the deep layer a small intensely bright heavy golden sphere smoothly expands and morphs into a larger softer translucent sphere while the single glowing sapphire-blue bell-shaped gravity wave hovering above the surface remains completely steady and unchanged, high-end scientific documentary 3D animation, strictly no text, no numbers, no labels, no watermark"
+    },
+    {
+      "id": "s08_fieldwork",
+      "badge": "04｜怎麼動手做？",
+      "lines": [
+        "動手分析時，先依地質想像畫出地下剖面。",
+        "再把理論曲線和實測比對修正，而不只是調數字。"
+      ],
+      "image_prompt": "Cinematic over-the-shoulder documentary shot inside a sunlit modern geophysics lab, a researcher's hand gently gesturing beside a luminous 3D holographic cutaway model of faulted sedimentary rock layers floating cleanly above a sleek dark table, warm amber and cool sapphire glow, shallow depth of field",
+      "video_prompt": "Cinematic slow over-the-shoulder dolly shot in a clean modern geophysics laboratory, a luminous translucent 3D holographic cutaway of layered faulted rock strata floats gracefully above a sleek workbench, the glowing subterranean fault blocks gently shift and refine as a smooth sapphire-blue energy curve above seamlessly aligns into perfect harmony, warm documentary lighting, strictly no text, no numbers, no screens with letters, no watermark"
+    },
+    {
+      "id": "s09_taiwan",
+      "badge": "05｜有什麼用途？",
+      "lines": [
+        "在台灣西南部與中央山脈，重力補足了震測盲區。",
+        "從數公里基盤到地下空洞，都能透過它看見。"
+      ],
+      "image_prompt": "Dramatic sweeping aerial view of Taiwan's misty Central Mountain Range plunging toward lush coastal plains, seamlessly sliced vertically into a breathtaking glowing 3D geological x-ray cutaway revealing folded tectonic rock strata, deep bedrock, and warm amber mineral zones underground",
+      "video_prompt": "Sweeping cinematic drone flight gliding over the dramatic misty emerald ridges of Taiwan's Central Mountain Range and coastal plains, seamlessly slicing downward into a stunning glowing 3D x-ray geological cross-section revealing deep folded tectonic rock layers, warm amber bedrock depths, and subtle sapphire-blue subsurface density contours, National Geographic documentary CGI, strictly no text, no numbers, no labels, no watermark"
+    },
+    {
+      "id": "s10_outro",
+      "badge": "",
+      "outro_card": true,
+      "lines": [
+        "量的是密度差，關鍵在修正，力量來自整合。",
+        "準備好了嗎？一起進入重力探勘的世界。"
+      ],
+      "image_prompt": "Inspiring wide cinematic view looking from sunlit misty green mountain peaks high into the curved blue horizon of Earth at golden dawn, delicate luminous golden and sapphire-blue gravity field arcs shimmering faintly across the atmosphere, serene awe-inspiring documentary finale",
+      "video_prompt": "Inspiring slow cinematic aerial pullback ascending smoothly from sunlit misty green mountain peaks high into Earth's upper atmosphere at golden dawn, revealing the glowing curved horizon of the planet wrapped in delicate fading sapphire-blue and golden gravitational field light arcs, peaceful epic scientific documentary finale, strictly no text, no numbers, no labels, no watermark"
+    }
+  ]
+}

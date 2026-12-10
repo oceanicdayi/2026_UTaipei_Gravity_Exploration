@@ -21,6 +21,7 @@ PROJECT = Path(__file__).resolve().parent.parent
 FIELD_CSV = PROJECT / "data" / "1202重力量測_測站平均.csv"
 FIELD_JS_URI = "assets/js/data-field1202.js"
 DOWNLOADS = {
+    "downloads/gravity-trailer.mp4": PROJECT / "video" / "flow_trailer" / "out" / "重力探勘_前導短片_720p.mp4",
     "downloads/gravity-intro.mp4": PROJECT / "video" / "out" / "重力探勘_十分鐘入門.mp4",
     "downloads/作業一_學生版.zip": PROJECT / "作業一_學生版.zip",
     "downloads/作業二_野外測線作業.zip": PROJECT / "作業二_野外測線作業.zip",

@@ -4,6 +4,15 @@
 
 你只需要普通物理的基礎（牛頓萬有引力、簡單的微積分），不需要做過重力探勘。
 
+## 90 秒前導短片
+
+<video controls preload="metadata" src="downloads/gravity-trailer.mp4">
+  你的瀏覽器不能播放影片，請改用下方的連結下載。
+</video>
+
+用一分半鐘快速瀏覽重力探勘的核心觀念與五大問題，畫面以 Google Flow（Veo）製作科普 3D 視覺化並搭配中文旁白與字幕。
+<a href="downloads/gravity-trailer.mp4" download>下載前導短片（MP4，720p，約 31 MB）</a>
+
 ## 先看十分鐘影片
 
 <video controls preload="metadata" src="downloads/gravity-intro.mp4">
